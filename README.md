@@ -1,0 +1,340 @@
+# Shader Gallery: non-realistic
+
+A three.js page for making, comparing and collecting non-realistic (NPR) shaders. Each shader
+mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
+later three.js project.
+
+**Live gallery: https://ayavaron.github.io/shader-gallery/**
+
+## Run it
+
+Serve the folder; ES modules don't load from `file://`.
+
+```
+python -m http.server 8821
+```
+
+Then open http://localhost:8821. three.js r187 is vendored in `vendor/`, so it runs offline.
+Any static host works too (the live gallery is plain GitHub Pages).
+
+## Controls
+
+| Action | How |
+|---|---|
+| Orbit / pan / zoom | left-drag / right-drag / wheel |
+| Select an object or the light | click it (Esc deselects) |
+| Move / Rotate / Scale | W / E / R, or the toolbar |
+| Select the light | L, then drag its arrows |
+| Orbit the light automatically | O |
+| Floor on/off | F |
+| Previous / next shader (wraps around) | [ / ], or the list |
+| Shader for one object or the floor | its picker in **Objects**; or select it and Shift-click a shader in the list, or Shift + [ / ] |
+| Select the floor | click it, or its name in **Objects** |
+| Delete selected | Del |
+| Add stock objects | "+ Add object" (12 shapes, incl. teapot) |
+| Find a shader | type in the filter box (name, family or concept); Enter picks the first match |
+
+Shaders are grouped by family in the list, and the numbers follow the list order.
+
+## Shaders per object
+
+The shader picked in the list is the **gallery shader**: everything without its own shader uses it.
+The **Objects** panel lists the floor and every object, each with a shader picker. "Gallery shader"
+follows the list, and anything else pins that object to its own shader, which stays put as you step
+through the list. A dot in the list marks shaders that are pinned somewhere.
+
+Selecting an object or the floor points the Parameters panel at the shader it uses. Parameters
+belong to the shader, not the object, so two objects pinned to the same shader share its settings.
+The floor uses each shader's floor variant (its `floor` overrides). LFOs keep running on every shader
+in use, not just the one being edited. Only one cube map exists: when several cube-map shaders are on
+screen, the gallery shader's environment wins, otherwise the first one in use. The benchmark puts every
+object on each shader in turn and restores your choices afterwards.
+
+Per-object choices are saved with the scene (below).
+
+## LFOs
+
+**+ Add LFO** creates an oscillator with a shape (sine, triangle, saw up/down, square,
+sample & hold, smooth random), speed (0.01–10 Hz, log slider), depth and phase. Its scope
+shows two cycles, with the current value as the dot in the middle and the parameter's setting
+as the bright horizontal line.
+
+**Relative to setting** decides where the wave sits around the slider value:
+
+- **center**: swings both ways around the setting (full depth = ±half the range)
+- **positive**: only pushes up, so the setting is the floor (full depth = up to the whole range)
+- **negative**: only pulls down, so the setting is the ceiling
+
+Click **∿** next to any parameter (or Light X/Y/Z in Scene) to assign LFOs to it. Each assigned
+LFO gets a **strength** slider there (0–100%) for that parameter alone, and the LFO card lists its
+targets with any strength below 100%. Several LFOs on one parameter add up. A modulated parameter's label
+turns orange, with a white tick on its slider (numbers) or a live swatch (colours) showing the
+current value.
+
+What one LFO adds = wave × depth × strength, scaled to the parameter's range, then clamped:
+
+- Numbers: the range is the slider's min to max. Whole-number params (Bands) are rounded.
+- Colours: the LFO turns the hue, and the range is the whole hue wheel (center at full = ±180°).
+  Greys and whites don't change.
+- Light X/Y/Z: the range is 6 units, measured from where you dragged the light.
+
+Assignments are kept per shader, so switching shaders and back keeps them. LFOs are shared by
+all shaders. **Restart in sync** zeroes every LFO so their phase settings line up.
+
+## Saved between visits
+
+The page saves to the browser's localStorage (key `shader-gallery:v1`, format version 2; version-1 saves still load, as center mode at 100% strength) every second and on close:
+LFOs, their assignments, every shader's parameter tweaks, the gallery shader, the cube-map source,
+and the **scene**: every object (kind, name, position, rotation, scale, own shader), the floor
+(shown or hidden, own shader), the light (position, colour, orbiting and its speed) and the camera. An uploaded cube-map image is kept under its own key (`shader-gallery:env-image`).
+Saves belong to one browser at one address (`localhost:8821` and `127.0.0.1:8821` are separate).
+Two tabs on the same save overwrite each other, the last change winning. Give a tab its own **save
+slot** by adding `?save=<name>` to the address, e.g. `http://localhost:8821/?save=study`.
+Use the Save section to move saves between browsers:
+
+- **Export .txt** downloads the current state as `shader-gallery-save-<date>-<time>.txt` (readable JSON,
+  including the cube-map image as a JPEG data URL when there is one).
+- **Import .txt** replaces the current state with a file's contents. Files that aren't gallery saves
+  are refused, and the current state is left as it was.
+- **Clear everything** (asks first) deletes all LFOs, assignments, parameter changes and the cube-map image,
+  and resets the scene to the four starting objects, default light and camera.
+- Importing a save from before scenes were saved keeps the current scene.
+- **Reset** under Parameters only resets the current shader's parameters.
+
+## Cube maps
+
+Shaders in the **Animated cube maps** family (and any shader with an `env` field) draw from an
+environment picked in the **Cube map** panel:
+
+- **Shader's own**: the environment the shader generates (`proceduralEnv`).
+- **Image**: upload any picture. It's read as a 360° panorama (2:1 wraps seamlessly), converted
+  to a cube map, and the shader animates how it's mapped (rotation, swirl, scroll, kaleidoscope…).
+- **Feedback**: every frame the shader rebuilds the cube map from the previous frame's
+  (`envFeedback`), starting from your image or, if none, from its own environment.
+  **Restart feedback** re-seeds it. Costs about 0.15 ms extra.
+
+The machinery is `shaders/envmap.js` (`EnvMapRig`), usable outside the gallery:
+
+```js
+import { EnvMapRig } from './shaders/envmap.js';
+const rig = new EnvMapRig(renderer, shared);
+rig.setShader(def, material);         // after creating the material
+rig.setImage(new THREE.TextureLoader().load('pano.jpg'));
+rig.setMode('feedback');              // 'procedural' | 'image' | 'feedback'
+// every frame, before rendering: rig.update(dt)
+```
+
+## Parameters
+
+The Parameters panel is generated from each shader's `params`. **Copy params JSON** copies
+your tweaks (centre values, not the modulated ones) as an `overrides` object you can paste straight into `createMaterial`.
+
+**Run benchmark** renders every shader for 120 frames at 1920×1080 (4× MSAA) as fast as the GPU
+can, after a warm-up, and reports ms per frame. Use this rather than the fps readout, which is
+capped by vsync.
+
+## Using a shader in another project
+
+Copy `shaders/common.js`, `shaders/material.js` and the shader file(s) you want (plus
+`shaders/envmap.js` for cube-map shaders). They need
+`three` and `three/addons/` in your import map or bundler.
+
+```js
+import { createSharedUniforms, createMaterial, createOutlineMaterial, prepareOutlineGeometry }
+  from './shaders/material.js';
+import watercolor from './shaders/watercolor.js';
+
+const shared = createSharedUniforms();          // one per scene
+const mat = createMaterial(watercolor, { shared, overrides: { uWash: '#c0392b' } });
+const mesh = new THREE.Mesh(geometry, mat);
+
+// optional ink outline (inverted hull), driven by the shader's uOutlineColor / uOutlineWidth
+const hull = new THREE.Mesh(prepareOutlineGeometry(geometry), createOutlineMaterial(mat));
+mesh.add(hull);
+
+// every frame
+shared.uLightPos.value.copy(myLight.position);  // world space
+shared.uTime.value = clock.getElapsedTime();
+
+// on resize
+renderer.getDrawingBufferSize(shared.uResolution.value);
+shared.uDpr.value = renderer.getPixelRatio();
+```
+
+Colours are authored as sRGB hex and output through three's `colorspace_fragment`, so they
+match what you pick when `renderer.outputColorSpace` is sRGB (the default). There's no tone mapping.
+
+A few depth-illusion and optics shaders declare `uniform mat4 modelMatrix;` in the fragment
+shader. three.js fills it in; other hosts must supply it.
+
+Not using three.js? The GLSL is plain: `NPR_VERTEX` plus `NPR_HEAD + NOISE + <shader>`
+from `common.js`. Supply the uniforms listed in `NPR_HEAD` plus `cameraPosition`, and remove
+the `#include <colorspace_fragment>` line (or replace it with your own sRGB encode).
+
+## Shader file format
+
+```js
+export default {
+  id: 'kebab-id',               // file name too
+  name: 'Display Name',
+  family: 'Painterly',          // list group; see FAMILY_ORDER in dev/build_index.py
+  tagline: 'One line on the look',
+  concepts: ['ideas', 'it', 'mixes'],
+  perf: 'Cost note',
+  background: '#rrggbb',        // gallery backdrop that suits it
+  floor: { uParam: value },     // optional overrides for the gallery floor only
+  params: {
+    uSomething: { type: 'float', value: 1, min: 0, max: 2, step: 0.01, label: 'Something' },
+    uTint:      { type: 'color', value: '#ff8800', label: 'Tint' },
+    uOutlineColor: { type: 'color', ... },   // these two turn on the hull outline
+    uOutlineWidth: { type: 'float', ... },   // in CSS px; 0 hides it
+  },
+  fragmentShader: NPR_HEAD + NOISE + `...`,
+  vertexShader: optional,       // defaults to NPR_VERTEX
+  materialOptions: optional,    // extra ShaderMaterial options (transparent, side, ...)
+  env: optional,                // cube-map shaders: { code, feedback } (below)
+};
+```
+
+Cube-map shaders put their environment in `env.code`, which defines `vec3 proceduralEnv(vec3 dir)`
+(no varyings or screen uniforms; it also runs in the feedback pass). An optional `env.feedback`
+defines `vec3 envFeedback(vec3 dir)` using `prevEnv(dir)`, `sourceEnv(dir)` and `uDelta`. The
+fragment shader is `NPR_HEAD + NOISE + ENV_HEAD + env.code + ENV_LOOKUP + <surface code>`,
+sampling with `envLookup(dir)` / `envLookupLod(dir, lod)`.
+
+### Adding shaders
+
+1. Write `shaders/<id>.js`. `dev/SHADER_BRIEF.md` is the full brief given to the agents who wrote most of these.
+2. Check it: open `http://localhost:8821/dev/check.html?ids=<id>[,<id>…]`. It reports definition
+   problems, GLSL errors with source lines and the cost at 1080p, and renders front-lit and back-lit
+   thumbnails (plus image and feedback thumbnails for cube-map shaders). With no `ids` it checks every
+   registered shader.
+3. Register: `python dev/build_index.py` rewrites `shaders/index.js` grouped by family, leaving out any
+   file with a JavaScript syntax error (`--dry` shows the result without writing).
+4. Put the cost in `dev/timings.json` and run `python dev/build_catalogue.py` to refresh the catalogue below.
+
+Varyings available: `vWorldPos`, `vWorldNormal`, `vObjPos`, `vObjNormal`, `vUv`.
+Helpers: `nprSetup()` (N, V, L, H and their dots), `screenPx()`, `srgbToLinear()`, `luma()`,
+`hash13`, `hash33`, `vnoise`, `fbm`, and `voronoiBorder` (in `VORONOI`).
+
+Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-space ones
+(`screenPx()`) stay fixed on screen like print screens. Choose per effect.
+
+## Catalogue
+
+69 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
+quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
+Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
+
+### Print & graphic
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 1 | Pop Halftone | Cel bands, Ben-Day print dots and a comic rim light | 0.50 | `pop-halftone.js` |
+| 2 | Copperplate | Engraved lines that swell with shadow, cross-hatched in the deep | 0.81 | `copperplate.js` |
+| 3 | Blueprint | Cyan drafting paper with a fine grid and white line art: contours, hatching and construction lines | 0.36 | `blueprint.js` |
+| 4 | CMYK Rosette | Four-colour process printing: angled C, M, Y, K screens blooming into rosettes | 0.52 | `cmyk-rosette.js` |
+| 5 | Glyph Mosaic | Text-mode art: every screen cell holds a distance-field glyph chosen by brightness, tinted per cell | 0.34 | `glyph-mosaic.js` |
+| 6 | Linocut | A flat colour block and a black shadow block, carved with tapering gouges along the form | 0.69 | `linocut.js` |
+| 7 | Op-Art Lines | Shading from nothing but bold screen-space lines: they swell in shadow and bend around the form | 0.35 | `op-art-lines.js` |
+| 8 | Ordered Dither | One-bit Bayer dithering in two tones, crisp lighting bands, a fresnel edge line | 0.30 | `ordered-dither.js` |
+| 9 | Risograph | Fluorescent pink, blue and yellow spot inks, grainy and slightly out of register | 0.76 | `risograph.js` |
+| 10 | Screenprint Pop | Warhol-style flat colour blocks, region by region, with an off-register black layer | 0.49 | `screenprint-pop.js` |
+
+### Painterly
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 11 | Watercolour Wash | Two glazes with pooled wet edges, granulation and white paper at the rim | 0.92 | `watercolor.js` |
+| 12 | Charcoal Smudge | Finger-smudged charcoal on newsprint with hard contour accents and eraser-lifted lights | 0.70 | `charcoal-smudge.js` |
+| 13 | Crayon Resist | Waxy crayon scribbles shrugging off a dark watercolour wash that pools around them | 0.70 | `crayon-resist.js` |
+| 14 | Gouache Poster | Matte opaque tone steps with brushy edges and dry-brush scumble at the silhouette | 0.56 | `gouache-flat.js` |
+| 15 | Oil Impasto | Thick knife-laid oil paint whose bristle ridges catch the light, canvas showing where it runs thin | 0.54 | `oil-impasto.js` |
+| 16 | Soft Pastel | Chalk catching on the tooth of tinted paper, with complementary colour scumbled into the shadows | 0.47 | `pastel-chalk.js` |
+| 17 | Pointillist | Seurat dots of pure colour that mix in the eye, warm in the light and complementary in the shade | 0.54 | `pointillist.js` |
+| 18 | Sumi-e Ink Wash | Bleeding grey ink washes, a dry-brush contour that runs out, and mostly empty rice paper | 0.73 | `sumi-e.js` |
+| 19 | Ukiyo-e Woodblock | Flat block colours under a keyblock line, with bokashi fade, wood grain and a slipped register | 0.38 | `ukiyo-e.js` |
+
+### Light & optics
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 20 | Opal Cel | Thin-film iridescence posterised into flowing cel bands | 0.45 | `opal-cel.js` |
+| 21 | Aurora Veil | Dark night-glass wrapped in green-to-violet aurora curtains drifting through world space | 0.95 | `aurora-veil.js` |
+| 22 | Bioluminescent | Translucent deep-sea body with glowing Voronoi veins that pulse in travelling waves | 1.11 | `bioluminescent.js` |
+| 23 | Blacklight | Under a UV tube: violet-black forms, splashed fluorescent paint that emits its own flat glow, and blue-white lint | 0.67 | `blacklight-fluor.js` |
+| 24 | Bokeh Night | Highlights break into out-of-focus lens discs in city-light colours, bigger the further a surface sits from the focal plane | 0.42 | `bokeh-night.js` |
+| 25 | Caustic Pool | Underwater: sunlit caustic networks drifting down through aqua depth and god-ray shafts | 0.45 | `caustic-pool.js` |
+| 26 | Dichroic Glass | Faceted coated glass that flips between two hues with angle, and glows the complement when backlit | 0.47 | `dichroic-glass.js` |
+| 27 | Holo Foil | Embossed holographic foil: a diffraction rainbow that slides with light and view, and sparkling glints | 0.33 | `holo-foil.js` |
+| 28 | Neon Tube | Pink and cyan neon tubing traced along object-space contours on a dark glossy body | 0.44 | `neon-tube.js` |
+| 29 | Prism Dispersion | Glass that bends a striped studio backdrop and splits it into R/G/B at the rim | 0.45 | `prism-dispersion.js` |
+| 30 | Purkinje Moonlight | Night vision: reds die to black and blue-greens glow as the light fades, with soft edges, rod grain and a silver rim | 0.48 | `purkinje-moon.js` |
+| 31 | Rainbow Mist | Forms made of lit mist: a double rainbow hangs in the scene opposite the light, ice halos ring it when you look toward it | 0.40 | `rainbow-mist.js` |
+| 32 | Retro Beads | Hi-vis safety tape: fluorescent body, silver chevrons and glass beads that blaze only when the light sits near your eye | 0.35 | `retro-beads.js` |
+| 33 | Sky Scatter | Every object wears its own atmosphere: blue noon facing the light, a sunset terminator, a pink twilight belt and stars on the night side | 0.55 | `sky-scatter.js` |
+| 34 | Star Sapphire | Cabochon gem with a six-ray star that glides under the light, hexagonal growth zoning and a lit far side | 0.47 | `star-sapphire.js` |
+| 35 | Tenebrism | Caravaggio cellar light: one shaft of light, forms sinking into black, cracked varnish over warm earth paint | 1.33 | `tenebrism.js` |
+| 36 | Velvet Sheen | Crushed velvet: grazing-angle sheen, deep saturated shadows, patchy pile direction and fibre glitter | 0.50 | `velvet-sheen.js` |
+
+### Materials & craft
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 37 | Stained Glass | Jewel-tone Voronoi panes in lead came, glowing when backlit | 0.84 | `stained-glass.js` |
+| 38 | Blue Willow | Glossy white porcelain hand-painted in cobalt: rosettes, scrolls and pearl waves, with glaze pooling and fine crackle | 1.10 | `blue-willow.js` |
+| 39 | Cloisonné | Glassy enamel poured between raised gold wire, flowing in warped gyroid cells with deep, jewel-dark centres | 1.17 | `cloisonne.js` |
+| 40 | Kintsugi | Dark satin ceramic mended with gold: wandering, tapering cracks and hairline branches, glinting as the light moves | 1.03 | `kintsugi.js` |
+| 41 | Knitwear | Chunky stockinette wool in two-colour stripes: plied V-stitches, deep gaps between rows and a fuzzy lit halo | 0.48 | `knitwear.js` |
+| 42 | Marquetry | Harlequin veneers of six woods, each with its own growth rings, grain and pores, under warm glossy varnish | 0.66 | `marquetry.js` |
+| 43 | Roman Mosaic | Hand-set stone tesserae in dark grout, each tile tilted a little so it flashes differently, in a limited stone palette | 0.90 | `mosaic-tiles.js` |
+| 44 | Paper Layers | The form cut into stacked sheets of tinted paper: lit flat ledges, pale cut edges and soft shadows under every step | 0.57 | `paper-layers.js` |
+| 45 | Terrazzo | Angular stone chips in three sizes scattered through warm cement, honed flat and polished to a soft mirror sheen | 1.03 | `terrazzo.js` |
+
+### Signals & abstraction
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 46 | CRT Phosphor | Phosphor triads, scanlines and a dithered retro palette with bloom on the brights | 0.33 | `crt-phosphor.js` |
+| 47 | Glitch Bands | Datamosh: horizontal bands slide the shading sideways, channels split, blocks crush in bursts | 0.39 | `glitch-bands.js` |
+| 48 | LED Matrix | A dot-matrix billboard: round LEDs on a screen grid, stepped brightness, unlit diodes still glowing faintly | 0.37 | `led-matrix.js` |
+| 49 | Synthwave Grid | Neon world-space grid over dark violet surfaces, a sunset by height and horizon haze | 0.31 | `synthwave-grid.js` |
+| 50 | Technical Illustration | Gooch warm and cool shading with crisp silhouette, crease lines and a clean highlight | 0.32 | `tech-illustration.js` |
+| 51 | Thermal Camera | Iron-palette false colour from lighting plus drifting body heat, with sensor grain | 0.47 | `thermal-cam.js` |
+| 52 | Topo Map | Contour lines of world height on a tinted, hill-shaded survey sheet | 0.76 | `topo-map.js` |
+| 53 | X-Ray Ghost | Fresnel glow and hidden inner structure on a dark film negative | 0.78 | `xray-ghost.js` |
+
+### Depth illusions
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 54 | Bottomless Wells | Round shafts bored straight down into the solid, with masonry courses, a real shadow line and light rising from far below | 0.35 | `bottomless-wells.js` |
+| 55 | Crater Flip | Studs that turn into dimples as a wave passes: every depth cue (shading, cast shadow, parallax) flips together | 0.34 | `crater-flip.js` |
+| 56 | Frozen Depths | Lake ice: columns of white gas bubbles frozen at six depths, and crack sheets hanging down into the blue | 1.15 | `frozen-depths.js` |
+| 57 | Hollow Rind | The solid becomes a peeled ribbon winding around nothing; through the gaps you see its own far side | 0.39 | `hollow-rind.js` |
+| 58 | Impossible Weave | Three families of straps, each passing over the next in a circle that cannot exist: A over B over C over A | 0.30 | `impossible-weave.js` |
+| 59 | Lattice Beyond | Every object is a window onto one endless scaffold that stays put in the world, warm near, blue far, lit by the scene light | 0.37 | `lattice-beyond.js` |
+| 60 | Pocket Galaxy | Dark glass with a spiral galaxy turning in its core, ray-marched so it sits truly inside | 0.47 | `pocket-galaxy.js` |
+| 61 | Anamorphic Rings | Paint scattered over every object snaps into flat floating rings from one viewpoint, and the rings cast a real shadow | 0.30 | `varini-anamorph.js` |
+
+### Animated cube maps
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 62 | Dawn Ceramic | Pastel glazed ceramic lit only by a sky that turns from dawn to noon to dusk to starry night | 0.31 (0.47 with feedback) | `dawn-ceramic.js` |
+| 63 | Disco Facets | Mirror tiles on every surface, each flat facet catching a kaleidoscoped dance hall | 0.36 (0.44 with feedback) | `disco-facets.js` |
+| 64 | Nebula Glass | Thick glass lenses holding a swirling nebula, with the light as a four-spiked star inside | 0.31 (0.46 with feedback) | `nebula-glass.js` |
+| 65 | Portal Vortex | Objects as windows into a whirlpool world whose eye leans towards the light | 0.39 (0.49 with feedback) | `portal-vortex.js` |
+| 66 | Six-Face Room | Enamel toys reflecting a room of six patterned walls, each moving its own way, seams inked | 0.37 (0.47 with feedback) | `six-face-room.js` |
+| 67 | Painted Sky Chrome | Chrome mirroring a slowly precessing gouache sky, with a stepped-halo sun at the light | 0.36 (0.46 with feedback) | `sky-chrome.js` |
+| 68 | Thunderhead | Wet storm-glazed ceramic under churning clouds, lit in hard cel bands by each lightning strike | 0.38 (0.56 with feedback) | `thunderhead.js` |
+| 69 | Urushi Landscape | Vermilion lacquer mirroring a slowly panning ink-wash mountain scroll, a vermilion sun and gold flecks | 0.44 (0.59 with feedback) | `urushi-landscape.js` |
+
+## Too slow, set aside
+
+(none yet)
+
+## License
+
+MIT (see `LICENSE`). three.js in `vendor/` is MIT, © three.js authors (`vendor/THREE_LICENSE`).

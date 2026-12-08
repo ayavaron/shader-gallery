@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shader Gallery: non-realistic</title>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<style>
+  :root {
+    --bg: #131318; --panel: #1b1b22; --line: #2c2c36; --text: #e8e6ef; --dim: #9895a8;
+    --accent: #ffb84d; --accent-ink: #1b1b22;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  #app { display: grid; grid-template-columns: 340px 1fr; height: 100%; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; display: flex; flex-direction: column; }
+  aside header { padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
+  aside h1 { margin: 0; font-size: 15px; letter-spacing: .02em; }
+  aside header p { margin: 4px 0 0; color: var(--dim); font-size: 12px; }
+  section { padding: 12px 18px 16px; border-bottom: 1px solid var(--line); }
+  section h2 { margin: 0 0 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); font-weight: 600; }
+  #shader-filter { width: 100%; background: #24242d; border: 1px solid var(--line); border-radius: 6px; color: var(--text);
+    font: inherit; padding: 6px 9px; margin-bottom: 8px; }
+  #shader-filter:focus { outline: none; border-color: #4a4a5c; }
+  #shader-list { display: flex; flex-direction: column; gap: 1px; max-height: 42vh; overflow-y: auto; margin-right: -8px; padding-right: 4px; }
+  .fam { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: #75728a; margin: 8px 0 3px 10px; }
+  .fam:first-child { margin-top: 0; }
+  .shader-btn { all: unset; cursor: pointer; display: grid; grid-template-columns: 24px 1fr; gap: 8px; padding: 5px 10px; border-radius: 5px; }
+  .shader-btn:hover { background: #24242d; }
+  .shader-btn.active { background: var(--accent); color: var(--accent-ink); }
+  .shader-btn .num { font-variant-numeric: tabular-nums; opacity: .55; }
+  .shader-btn .nm { font-weight: 600; }
+  .no-match { color: var(--dim); font-size: 12px; padding: 4px 10px; }
+  .shader-btn.used:not(.active) .nm::after { content: ' ●'; color: var(--accent); font-size: 9px; vertical-align: middle; }
+  .hint-small { margin: 8px 0 0; color: #75728a; font-size: 11px; }
+  #objects-list { display: flex; flex-direction: column; gap: 3px; }
+  .obj-row { display: grid; grid-template-columns: 96px 1fr; gap: 6px; align-items: center; border-radius: 5px; padding: 2px; }
+  .obj-row.on { background: #2b2b36; box-shadow: inset 2px 0 0 var(--accent); }
+  .obj-name { all: unset; cursor: pointer; font-size: 12px; padding: 3px 6px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .obj-name:hover { background: #2a2a34; }
+  .obj-shader { min-width: 0; background: #24242d; color: var(--text); border: 1px solid var(--line); border-radius: 5px; font: inherit; font-size: 12px; padding: 3px 4px; }
+  #info .users { margin: -4px 0 6px; font-size: 11.5px; color: var(--accent); }
+  #info .tagline { margin: 0 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+  .chip { font-size: 11px; padding: 2px 7px; border-radius: 10px; background: #2a2a34; color: #cfcbe0; }
+  #info .perf { font-size: 11.5px; color: var(--dim); margin: 0; }
+  .row { display: grid; grid-template-columns: 1fr 112px 40px 30px; align-items: center; gap: 8px; margin: 6px 0; }
+  .row.color { grid-template-columns: 1fr 48px 22px 30px; }
+  .row.light { grid-template-columns: 1fr 112px 40px 30px; }
+  .lfo .row { grid-template-columns: 52px 1fr 52px; }
+  .row.modulated > label { color: var(--accent); }
+  .slider { position: relative; display: flex; align-items: center; }
+  .live-tick { position: absolute; top: 50%; width: 3px; height: 16px; margin: -8px 0 0 -1.5px; border-radius: 2px;
+    background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.6); pointer-events: none; display: none; }
+  .row.modulated .live-tick { display: block; }
+  .live-swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); visibility: hidden; }
+  .row.modulated .live-swatch { visibility: visible; }
+  .dim-note { font-size: 11px; color: #6f6c80; }
+  .mod-btn { all: unset; cursor: pointer; height: 22px; min-width: 26px; border-radius: 5px; background: #2a2a34; color: var(--dim);
+    display: flex; align-items: center; justify-content: center; gap: 2px; font-size: 13px; padding: 0 2px; box-sizing: border-box; }
+  .mod-btn:hover, .mod-btn.open { background: #383846; color: var(--text); }
+  .mod-dot { font: 700 9px/14px system-ui; color: #15151a; width: 14px; height: 14px; border-radius: 50%; text-align: center; }
+  .mod-pop { display: flex; flex-direction: column; gap: 4px; margin: -2px 0 8px; padding: 6px 8px; border-radius: 6px; background: #23232c; }
+  .mod-line { display: grid; grid-template-columns: 64px 1fr 40px; align-items: center; gap: 8px; }
+  .mod-line .mod-empty { grid-column: span 2; font-size: 11px; color: #6f6c80; }
+  .mod-line output { font-size: 11px; color: var(--dim); text-align: right; font-variant-numeric: tabular-nums; }
+  .mod-line .lfo-chip { text-align: center; }
+  .lfo-modes { display: flex; align-items: center; gap: 3px; margin-bottom: 6px; }
+  .lfo-modes-label { font-size: 11px; color: var(--dim); flex: 1; }
+  .lfo-mode { all: unset; cursor: pointer; font-size: 11px; padding: 2px 7px; border-radius: 4px; background: #2a2a34; color: var(--dim); }
+  .lfo-mode:hover { color: var(--text); }
+  .lfo-mode.on { background: var(--c); color: #15151a; font-weight: 600; }
+  .mod-empty { font-size: 12px; color: var(--dim); margin-right: 6px; }
+  .lfo-chip { all: unset; cursor: pointer; font-size: 11.5px; padding: 3px 8px; border-radius: 10px; border: 1px solid var(--c); color: var(--c); }
+  .lfo-chip.on { background: var(--c); color: #15151a; font-weight: 600; }
+  #lfo-list { display: flex; flex-direction: column; gap: 10px; }
+  .lfo { border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 7px; padding: 8px 10px; background: #1f1f27; }
+  .lfo-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .lfo-name { font-weight: 700; color: var(--c); flex: 1; }
+  .lfo-head select { background: #2a2a34; color: var(--text); border: 1px solid var(--line); border-radius: 5px; font: inherit; font-size: 12px; padding: 2px 4px; }
+  .lfo-del { all: unset; cursor: pointer; color: var(--dim); font-size: 16px; padding: 0 4px; }
+  .lfo-del:hover { color: #ff6f6f; }
+  .lfo-scope { width: 100%; height: 40px; display: block; background: #16161c; border-radius: 4px; margin-bottom: 4px; }
+  .lfo-targets { font-size: 11px; color: var(--dim); margin-top: 4px; }
+  .row label { color: #cfcbe0; font-size: 12px; }
+  .row output { font-size: 11px; color: var(--dim); text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  input[type=color] { width: 48px; height: 22px; border: 1px solid var(--line); border-radius: 4px; background: none; padding: 0; cursor: pointer; }
+  .btns { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  button.small { background: #2a2a34; color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  button.small:hover { border-color: #46465a; }
+  button.small.danger { color: #ff8f8f; }
+  button.small:disabled { opacity: .4; cursor: default; }
+  .segs { display: flex; gap: 3px; background: #24242d; padding: 3px; border-radius: 6px; }
+  .seg { all: unset; cursor: pointer; flex: 1; text-align: center; font-size: 12px; padding: 4px 6px; border-radius: 4px; color: var(--dim); }
+  .seg:hover { color: var(--text); }
+  .seg.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .seg:disabled { opacity: .35; cursor: default; }
+  button.small.danger:hover { border-color: #ff6f6f; }
+  main { position: relative; min-width: 0; }
+  #viewport { position: absolute; inset: 0; }
+  #viewport canvas { display: block; }
+  #toolbar { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 4px; align-items: center;
+    background: rgba(27,27,34,.92); border: 1px solid var(--line); border-radius: 9px; padding: 5px; backdrop-filter: blur(6px); white-space: nowrap; }
+  #toolbar .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+  #toolbar button, #toolbar select { all: unset; cursor: pointer; padding: 6px 10px; border-radius: 6px; color: var(--text); font-size: 12px; }
+  #toolbar select { background: #2a2a34; }
+  #toolbar button:hover { background: #2a2a34; }
+  #toolbar button.on { background: var(--accent); color: var(--accent-ink); }
+  #toolbar button:disabled { opacity: .35; cursor: default; background: none; }
+  #toolbar kbd { font: 10px ui-monospace, monospace; opacity: .55; margin-left: 4px; }
+  #hud { position: absolute; top: 12px; right: 14px; font: 11px ui-monospace, monospace; color: rgba(0,0,0,.55);
+    background: rgba(255,255,255,.55); padding: 4px 8px; border-radius: 5px; pointer-events: none; }
+  #hint { position: absolute; top: 12px; left: 14px; font-size: 11.5px; color: rgba(0,0,0,.6); background: rgba(255,255,255,.55);
+    padding: 4px 8px; border-radius: 5px; pointer-events: none; }
+  #toast { position: absolute; top: 48px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--accent-ink);
+    padding: 6px 12px; border-radius: 6px; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <header>
+      <h1>Shader Gallery</h1>
+      <p>Non-realistic shaders for three.js. <b>[</b> and <b>]</b> step through shaders.</p>
+    </header>
+    <section><h2>Shaders</h2>
+      <input id="shader-filter" type="search" placeholder="Filter by name, family or concept…" autocomplete="off">
+      <div id="shader-list"></div>
+      <p class="hint-small">Click: gallery shader for everything. Shift-click: only the selected object or floor.</p></section>
+    <section><h2>Objects</h2>
+      <div id="objects-list"></div>
+      <div class="btns"><button class="small" id="objects-reset">All back to the gallery shader</button></div>
+      <p class="hint-small">Pick a shader per object, or select one and Shift + [ / ] to step through shaders on it alone.</p>
+    </section>
+    <section id="info"></section>
+    <section><h2>Parameters</h2><div id="params"></div>
+      <div class="btns">
+        <button class="small" id="copy-params">Copy params JSON</button>
+        <button class="small" id="reset-params">Reset</button>
+      </div>
+    </section>
+    <section><h2>LFOs</h2>
+      <div id="lfo-list"></div>
+      <div class="btns">
+        <button class="small" id="add-lfo">+ Add LFO</button>
+        <button class="small" id="sync-lfos" title="Zero every LFO so their phase settings line up">Restart in sync</button>
+      </div>
+      <p style="margin:8px 0 0;color:var(--dim);font-size:11.5px">Click ∿ next to any parameter to assign LFOs and set each one's strength there; several on one parameter add up. Center swings around the setting, positive only above it, negative only below. At full depth and strength an LFO covers the parameter's whole range (for colours, the whole hue wheel).</p>
+    </section>
+    <section><h2>Scene</h2>
+      <div id="light-mod"></div>
+      <div class="row color"><label for="light-color">Light colour</label><input type="color" id="light-color" value="#ffffff"></div>
+      <div class="row"><label for="orbit-speed">Light orbit speed</label><input type="range" id="orbit-speed" min="0.1" max="2" step="0.05" value="0.6"><output id="orbit-speed-out">0.60</output></div>
+    </section>
+    <section><h2>Cube map</h2>
+      <p id="env-status" style="margin:0 0 8px;color:var(--dim);font-size:11.5px"></p>
+      <div class="segs" id="env-modes"></div>
+      <div class="btns">
+        <button class="small" id="env-upload">Upload image…</button>
+        <button class="small" id="env-clear" hidden>Remove image</button>
+        <button class="small" id="env-restart" title="Re-seed the feedback cube map">Restart feedback</button>
+      </div>
+      <img id="env-thumb" alt="Uploaded cube map image" hidden style="display:block;width:100%;margin-top:8px;border-radius:5px;border:1px solid var(--line)">
+      <input type="file" id="env-file" accept="image/*" hidden>
+      <p style="margin:8px 0 0;color:var(--dim);font-size:11.5px">Any image works; a 2:1 360° panorama wraps seamlessly.</p>
+    </section>
+    <section><h2>Save</h2>
+      <p style="margin:0 0 8px;color:var(--dim);font-size:11.5px">Autosaved in this browser. Export to keep a copy or move it to another browser or address.</p>
+      <div class="btns" style="margin-top:0">
+        <button class="small" id="export-save">Export .txt</button>
+        <button class="small" id="import-save">Import .txt</button>
+        <button class="small danger" id="clear-save">Clear everything</button>
+      </div>
+      <input type="file" id="import-file" accept=".txt,.json,text/plain,application/json" hidden>
+    </section>
+    <section><h2>Benchmark</h2>
+      <p style="margin:0 0 8px;color:var(--dim);font-size:12px">Every shader, current view, 1920×1080 with 4× MSAA, 120 frames flat out. Lower is better; 16.7 ms is the 60 fps budget.</p>
+      <button class="small" id="run-bench">Run benchmark</button>
+      <pre id="bench-out" style="font:11px ui-monospace,monospace;color:#cfcbe0;margin:8px 0 0;white-space:pre"></pre>
+    </section>
+  </aside>
+  <main>
+    <div id="viewport"></div>
+    <div id="hint">Drag: orbit · Right-drag: pan · Wheel: zoom · Click an object or the light to select it</div>
+    <div id="hud">-- fps</div>
+    <div id="toast"></div>
+    <div id="toolbar">
+      <select id="add-object" title="Add an object"><option value="">+ Add object</option></select>
+      <span class="sep"></span>
+      <button id="mode-translate" class="on">Move<kbd>W</kbd></button>
+      <button id="mode-rotate">Rotate<kbd>E</kbd></button>
+      <button id="mode-scale">Scale<kbd>R</kbd></button>
+      <button id="delete-object">Delete<kbd>Del</kbd></button>
+      <span class="sep"></span>
+      <button id="select-light">Light<kbd>L</kbd></button>
+      <button id="orbit-light">Orbit light<kbd>O</kbd></button>
+      <button id="toggle-floor" class="on">Floor<kbd>F</kbd></button>
+    </div>
+  </main>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
