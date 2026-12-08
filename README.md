@@ -1,6 +1,6 @@
 # Shader Gallery: non-realistic
 
-A three.js page for making, comparing and collecting non-realistic (NPR) shaders. Each shader
+A three.js page for making, comparing and collecting non-realistic (NPR) shaders (93 so far). Each shader
 mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
 later three.js project.
 
@@ -222,7 +222,7 @@ Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-s
 
 ## Catalogue
 
-69 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+93 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
 check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
 quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
 Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
@@ -255,81 +255,105 @@ Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it
 | 17 | Pointillist | Seurat dots of pure colour that mix in the eye, warm in the light and complementary in the shade | 0.54 | `pointillist.js` |
 | 18 | Sumi-e Ink Wash | Bleeding grey ink washes, a dry-brush contour that runs out, and mostly empty rice paper | 0.73 | `sumi-e.js` |
 | 19 | Ukiyo-e Woodblock | Flat block colours under a keyblock line, with bokashi fade, wood grain and a slipped register | 0.38 | `ukiyo-e.js` |
+| 20 | Ebru Marbling | Turkish paper marbling: floated colours raked into feathered bands with hairline veins, wrapped round the form | 0.50 | `ebru-marbling.js` |
+| 21 | Egg Tempera Icon | Panel-icon modelling: green underpaint, fine coloured hatching up to the light, and gold lines on the highest ridges | 0.39 | `egg-tempera.js` |
+| 22 | Encaustic Wax | Fused beeswax layers: pigment clouds floating at depth, a soft waxy sheen, and light glowing through from behind | 0.84 | `encaustic-wax.js` |
+| 23 | Fresco Plaster | Chalky earth pigments sunk into trowelled lime plaster, cracked, flaking and seamed by the day's work | 0.67 | `fresco-plaster.js` |
+| 24 | Klimt Gold Leaf | Crinkled gold leaf laid in squares and inlaid with flat ornament: ringed eyes, spirals and stacked tiles | 0.39 | `klimt-gold.js` |
+| 25 | Cubist Facets | Analytic cubism: big angular planes overlapping, each lit from its own viewpoint, bleeding into the next in ochre, grey and olive | 0.64 | `cubist-facets.js` |
+| 26 | Fauve Colour | A few big flat planes of arbitrary colour: green shadow, vermilion light, violet turn-away, held by a dark contour | 0.55 | `fauve-colour.js` |
+| 27 | Impressionist Light | Sunlit broken colour: warm saturated comma strokes in the light, violet-blue strokes with sky in them in the shade | 0.50 | `impressionist-light.js` |
 
 ### Light & optics
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 20 | Opal Cel | Thin-film iridescence posterised into flowing cel bands | 0.45 | `opal-cel.js` |
-| 21 | Aurora Veil | Dark night-glass wrapped in green-to-violet aurora curtains drifting through world space | 0.95 | `aurora-veil.js` |
-| 22 | Bioluminescent | Translucent deep-sea body with glowing Voronoi veins that pulse in travelling waves | 1.11 | `bioluminescent.js` |
-| 23 | Blacklight | Under a UV tube: violet-black forms, splashed fluorescent paint that emits its own flat glow, and blue-white lint | 0.67 | `blacklight-fluor.js` |
-| 24 | Bokeh Night | Highlights break into out-of-focus lens discs in city-light colours, bigger the further a surface sits from the focal plane | 0.42 | `bokeh-night.js` |
-| 25 | Caustic Pool | Underwater: sunlit caustic networks drifting down through aqua depth and god-ray shafts | 0.45 | `caustic-pool.js` |
-| 26 | Dichroic Glass | Faceted coated glass that flips between two hues with angle, and glows the complement when backlit | 0.47 | `dichroic-glass.js` |
-| 27 | Holo Foil | Embossed holographic foil: a diffraction rainbow that slides with light and view, and sparkling glints | 0.33 | `holo-foil.js` |
-| 28 | Neon Tube | Pink and cyan neon tubing traced along object-space contours on a dark glossy body | 0.44 | `neon-tube.js` |
-| 29 | Prism Dispersion | Glass that bends a striped studio backdrop and splits it into R/G/B at the rim | 0.45 | `prism-dispersion.js` |
-| 30 | Purkinje Moonlight | Night vision: reds die to black and blue-greens glow as the light fades, with soft edges, rod grain and a silver rim | 0.48 | `purkinje-moon.js` |
-| 31 | Rainbow Mist | Forms made of lit mist: a double rainbow hangs in the scene opposite the light, ice halos ring it when you look toward it | 0.40 | `rainbow-mist.js` |
-| 32 | Retro Beads | Hi-vis safety tape: fluorescent body, silver chevrons and glass beads that blaze only when the light sits near your eye | 0.35 | `retro-beads.js` |
-| 33 | Sky Scatter | Every object wears its own atmosphere: blue noon facing the light, a sunset terminator, a pink twilight belt and stars on the night side | 0.55 | `sky-scatter.js` |
-| 34 | Star Sapphire | Cabochon gem with a six-ray star that glides under the light, hexagonal growth zoning and a lit far side | 0.47 | `star-sapphire.js` |
-| 35 | Tenebrism | Caravaggio cellar light: one shaft of light, forms sinking into black, cracked varnish over warm earth paint | 1.33 | `tenebrism.js` |
-| 36 | Velvet Sheen | Crushed velvet: grazing-angle sheen, deep saturated shadows, patchy pile direction and fibre glitter | 0.50 | `velvet-sheen.js` |
+| 28 | Opal Cel | Thin-film iridescence posterised into flowing cel bands | 0.45 | `opal-cel.js` |
+| 29 | Aurora Veil | Dark night-glass wrapped in green-to-violet aurora curtains drifting through world space | 0.95 | `aurora-veil.js` |
+| 30 | Bioluminescent | Translucent deep-sea body with glowing Voronoi veins that pulse in travelling waves | 1.11 | `bioluminescent.js` |
+| 31 | Blacklight | Under a UV tube: violet-black forms, splashed fluorescent paint that emits its own flat glow, and blue-white lint | 0.67 | `blacklight-fluor.js` |
+| 32 | Bokeh Night | Highlights break into out-of-focus lens discs in city-light colours, bigger the further a surface sits from the focal plane | 0.42 | `bokeh-night.js` |
+| 33 | Caustic Pool | Underwater: sunlit caustic networks drifting down through aqua depth and god-ray shafts | 0.45 | `caustic-pool.js` |
+| 34 | Dichroic Glass | Faceted coated glass that flips between two hues with angle, and glows the complement when backlit | 0.47 | `dichroic-glass.js` |
+| 35 | Holo Foil | Embossed holographic foil: a diffraction rainbow that slides with light and view, and sparkling glints | 0.33 | `holo-foil.js` |
+| 36 | Neon Tube | Pink and cyan neon tubing traced along object-space contours on a dark glossy body | 0.44 | `neon-tube.js` |
+| 37 | Prism Dispersion | Glass that bends a striped studio backdrop and splits it into R/G/B at the rim | 0.45 | `prism-dispersion.js` |
+| 38 | Purkinje Moonlight | Night vision: reds die to black and blue-greens glow as the light fades, with soft edges, rod grain and a silver rim | 0.48 | `purkinje-moon.js` |
+| 39 | Rainbow Mist | Forms made of lit mist: a double rainbow hangs in the scene opposite the light, ice halos ring it when you look toward it | 0.40 | `rainbow-mist.js` |
+| 40 | Retro Beads | Hi-vis safety tape: fluorescent body, silver chevrons and glass beads that blaze only when the light sits near your eye | 0.35 | `retro-beads.js` |
+| 41 | Sky Scatter | Every object wears its own atmosphere: blue noon facing the light, a sunset terminator, a pink twilight belt and stars on the night side | 0.55 | `sky-scatter.js` |
+| 42 | Star Sapphire | Cabochon gem with a six-ray star that glides under the light, hexagonal growth zoning and a lit far side | 0.47 | `star-sapphire.js` |
+| 43 | Tenebrism | Caravaggio cellar light: one shaft of light, forms sinking into black, cracked varnish over warm earth paint | 1.33 | `tenebrism.js` |
+| 44 | Velvet Sheen | Crushed velvet: grazing-angle sheen, deep saturated shadows, patchy pile direction and fibre glitter | 0.50 | `velvet-sheen.js` |
+| 45 | Brushed Anodized | Lathe-turned aluminium in a two-colour dip anodise: the highlight stretches into a bright band across the brushing | 0.40 | `brushed-anodized.js` |
+| 46 | Gem Fire | Brilliant-cut facets that each wink on and off: white flashes, spectral fire at the edge of a flash, and black between | 0.85 | `gem-fire.js` |
+| 47 | Labradorite | Dull grey stone until the angle is right, then whole twin bands flash electric blue, green and gold from inside | 0.79 | `labradorite.js` |
+| 48 | Phosphor Afterglow | Glow-in-the-dark paint: a torch beam spirals round each form and leaves a trail that cools from white-green to teal to deep blue | 0.35 | `phosphor-afterglow.js` |
+| 49 | Photoelastic | Clear plastic between crossed polarisers: stress fringes crowd around the load points and a dark cross sweeps as the polariser turns | 0.55 | `photoelastic.js` |
+| 50 | Crepuscular Dust | Golden shafts fan out from the light through a dusky blue room, with slow dust motes sparking wherever a beam passes | 0.47 | `crepuscular-dust.js` |
+| 51 | Moire Silk | Watered silk: two ribbed layers pressed slightly out of step beat into long wavy wood-grain watermark lines over a ribbed, shimmering sheen | 0.47 | `moire-silk.js` |
+| 52 | Schlieren Plume | Colour schlieren photograph: hot air rising in columns shows up as vivid hue-coded streaks of bent light across calm single-tint forms | 0.51 | `schlieren-plume.js` |
 
 ### Materials & craft
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 37 | Stained Glass | Jewel-tone Voronoi panes in lead came, glowing when backlit | 0.84 | `stained-glass.js` |
-| 38 | Blue Willow | Glossy white porcelain hand-painted in cobalt: rosettes, scrolls and pearl waves, with glaze pooling and fine crackle | 1.10 | `blue-willow.js` |
-| 39 | Cloisonné | Glassy enamel poured between raised gold wire, flowing in warped gyroid cells with deep, jewel-dark centres | 1.17 | `cloisonne.js` |
-| 40 | Kintsugi | Dark satin ceramic mended with gold: wandering, tapering cracks and hairline branches, glinting as the light moves | 1.03 | `kintsugi.js` |
-| 41 | Knitwear | Chunky stockinette wool in two-colour stripes: plied V-stitches, deep gaps between rows and a fuzzy lit halo | 0.48 | `knitwear.js` |
-| 42 | Marquetry | Harlequin veneers of six woods, each with its own growth rings, grain and pores, under warm glossy varnish | 0.66 | `marquetry.js` |
-| 43 | Roman Mosaic | Hand-set stone tesserae in dark grout, each tile tilted a little so it flashes differently, in a limited stone palette | 0.90 | `mosaic-tiles.js` |
-| 44 | Paper Layers | The form cut into stacked sheets of tinted paper: lit flat ledges, pale cut edges and soft shadows under every step | 0.57 | `paper-layers.js` |
-| 45 | Terrazzo | Angular stone chips in three sizes scattered through warm cement, honed flat and polished to a soft mirror sheen | 1.03 | `terrazzo.js` |
+| 53 | Stained Glass | Jewel-tone Voronoi panes in lead came, glowing when backlit | 0.84 | `stained-glass.js` |
+| 54 | Blue Willow | Glossy white porcelain hand-painted in cobalt: rosettes, scrolls and pearl waves, with glaze pooling and fine crackle | 1.10 | `blue-willow.js` |
+| 55 | Cloisonné | Glassy enamel poured between raised gold wire, flowing in warped gyroid cells with deep, jewel-dark centres | 1.17 | `cloisonne.js` |
+| 56 | Kintsugi | Dark satin ceramic mended with gold: wandering, tapering cracks and hairline branches, glinting as the light moves | 1.03 | `kintsugi.js` |
+| 57 | Knitwear | Chunky stockinette wool in two-colour stripes: plied V-stitches, deep gaps between rows and a fuzzy lit halo | 0.48 | `knitwear.js` |
+| 58 | Marquetry | Harlequin veneers of six woods, each with its own growth rings, grain and pores, under warm glossy varnish | 0.66 | `marquetry.js` |
+| 59 | Roman Mosaic | Hand-set stone tesserae in dark grout, each tile tilted a little so it flashes differently, in a limited stone palette | 0.90 | `mosaic-tiles.js` |
+| 60 | Paper Layers | The form cut into stacked sheets of tinted paper: lit flat ledges, pale cut edges and soft shadows under every step | 0.57 | `paper-layers.js` |
+| 61 | Terrazzo | Angular stone chips in three sizes scattered through warm cement, honed flat and polished to a soft mirror sheen | 1.03 | `terrazzo.js` |
 
 ### Signals & abstraction
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 46 | CRT Phosphor | Phosphor triads, scanlines and a dithered retro palette with bloom on the brights | 0.33 | `crt-phosphor.js` |
-| 47 | Glitch Bands | Datamosh: horizontal bands slide the shading sideways, channels split, blocks crush in bursts | 0.39 | `glitch-bands.js` |
-| 48 | LED Matrix | A dot-matrix billboard: round LEDs on a screen grid, stepped brightness, unlit diodes still glowing faintly | 0.37 | `led-matrix.js` |
-| 49 | Synthwave Grid | Neon world-space grid over dark violet surfaces, a sunset by height and horizon haze | 0.31 | `synthwave-grid.js` |
-| 50 | Technical Illustration | Gooch warm and cool shading with crisp silhouette, crease lines and a clean highlight | 0.32 | `tech-illustration.js` |
-| 51 | Thermal Camera | Iron-palette false colour from lighting plus drifting body heat, with sensor grain | 0.47 | `thermal-cam.js` |
-| 52 | Topo Map | Contour lines of world height on a tinted, hill-shaded survey sheet | 0.76 | `topo-map.js` |
-| 53 | X-Ray Ghost | Fresnel glow and hidden inner structure on a dark film negative | 0.78 | `xray-ghost.js` |
+| 62 | CRT Phosphor | Phosphor triads, scanlines and a dithered retro palette with bloom on the brights | 0.33 | `crt-phosphor.js` |
+| 63 | Glitch Bands | Datamosh: horizontal bands slide the shading sideways, channels split, blocks crush in bursts | 0.39 | `glitch-bands.js` |
+| 64 | LED Matrix | A dot-matrix billboard: round LEDs on a screen grid, stepped brightness, unlit diodes still glowing faintly | 0.37 | `led-matrix.js` |
+| 65 | Synthwave Grid | Neon world-space grid over dark violet surfaces, a sunset by height and horizon haze | 0.31 | `synthwave-grid.js` |
+| 66 | Technical Illustration | Gooch warm and cool shading with crisp silhouette, crease lines and a clean highlight | 0.32 | `tech-illustration.js` |
+| 67 | Thermal Camera | Iron-palette false colour from lighting plus drifting body heat, with sensor grain | 0.47 | `thermal-cam.js` |
+| 68 | Topo Map | Contour lines of world height on a tinted, hill-shaded survey sheet | 0.76 | `topo-map.js` |
+| 69 | X-Ray Ghost | Fresnel glow and hidden inner structure on a dark film negative | 0.78 | `xray-ghost.js` |
 
 ### Depth illusions
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 54 | Bottomless Wells | Round shafts bored straight down into the solid, with masonry courses, a real shadow line and light rising from far below | 0.35 | `bottomless-wells.js` |
-| 55 | Crater Flip | Studs that turn into dimples as a wave passes: every depth cue (shading, cast shadow, parallax) flips together | 0.34 | `crater-flip.js` |
-| 56 | Frozen Depths | Lake ice: columns of white gas bubbles frozen at six depths, and crack sheets hanging down into the blue | 1.15 | `frozen-depths.js` |
-| 57 | Hollow Rind | The solid becomes a peeled ribbon winding around nothing; through the gaps you see its own far side | 0.39 | `hollow-rind.js` |
-| 58 | Impossible Weave | Three families of straps, each passing over the next in a circle that cannot exist: A over B over C over A | 0.30 | `impossible-weave.js` |
-| 59 | Lattice Beyond | Every object is a window onto one endless scaffold that stays put in the world, warm near, blue far, lit by the scene light | 0.37 | `lattice-beyond.js` |
-| 60 | Pocket Galaxy | Dark glass with a spiral galaxy turning in its core, ray-marched so it sits truly inside | 0.47 | `pocket-galaxy.js` |
-| 61 | Anamorphic Rings | Paint scattered over every object snaps into flat floating rings from one viewpoint, and the rings cast a real shadow | 0.30 | `varini-anamorph.js` |
+| 70 | Bottomless Wells | Round shafts bored straight down into the solid, with masonry courses, a real shadow line and light rising from far below | 0.35 | `bottomless-wells.js` |
+| 71 | Crater Flip | Studs that turn into dimples as a wave passes: every depth cue (shading, cast shadow, parallax) flips together | 0.34 | `crater-flip.js` |
+| 72 | Frozen Depths | Lake ice: columns of white gas bubbles frozen at six depths, and crack sheets hanging down into the blue | 1.15 | `frozen-depths.js` |
+| 73 | Hollow Rind | The solid becomes a peeled ribbon winding around nothing; through the gaps you see its own far side | 0.39 | `hollow-rind.js` |
+| 74 | Impossible Weave | Three families of straps, each passing over the next in a circle that cannot exist: A over B over C over A | 0.30 | `impossible-weave.js` |
+| 75 | Lattice Beyond | Every object is a window onto one endless scaffold that stays put in the world, warm near, blue far, lit by the scene light | 0.37 | `lattice-beyond.js` |
+| 76 | Pocket Galaxy | Dark glass with a spiral galaxy turning in its core, ray-marched so it sits truly inside | 0.47 | `pocket-galaxy.js` |
+| 77 | Anamorphic Rings | Paint scattered over every object snaps into flat floating rings from one viewpoint, and the rings cast a real shadow | 0.30 | `varini-anamorph.js` |
+| 78 | Aerial Ridges | Aerial perspective inside a solid: six mountain ridges recede into haze behind the surface, with the scene light as their sun | 0.38 | `aerial-ridges.js` |
+| 79 | Droste Tunnel | A twisting polygonal shaft bored through each object along your line of sight: its far end follows you wherever you stand | 0.31 | `droste-tunnel.js` |
+| 80 | Ghost Shadows | Shadow-only depth: invisible glass beads, rings and rods hover over the surface, known only by the shadows they drop | 0.37 | `ghost-shadows.js` |
+| 81 | Hollow Cast | The hollow-face illusion: every solid is shaded as the empty mould of itself, a cavity that seems to turn against you as you orbit | 0.32 | `hollow-cast.js` |
+| 82 | Infinity Portholes | Round infinity mirrors set into dark metal: a ring of lamps repeats down each one, shrinking and sliding with your eye | 0.51 | `infinity-portholes.js` |
+| 83 | Kinetic Shells | Kinetic depth: still, it is a scatter of dots; turning, three nested transparent globes appear inside the solid | 0.31 | `kinetic-shells.js` |
+| 84 | Reverse Rooms | A reverspective doll house: lamp-lit rooms inside the solid whose perspective turns the wrong way as you move | 0.29 | `reverse-rooms.js` |
+| 85 | Voxel Relief | Smooth forms that look built from stacked cubes: a per-pixel grid walk under the surface finds real cube faces, with true parallax | 0.32 | `voxel-relief.js` |
 
 ### Animated cube maps
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 62 | Dawn Ceramic | Pastel glazed ceramic lit only by a sky that turns from dawn to noon to dusk to starry night | 0.31 (0.47 with feedback) | `dawn-ceramic.js` |
-| 63 | Disco Facets | Mirror tiles on every surface, each flat facet catching a kaleidoscoped dance hall | 0.36 (0.44 with feedback) | `disco-facets.js` |
-| 64 | Nebula Glass | Thick glass lenses holding a swirling nebula, with the light as a four-spiked star inside | 0.31 (0.46 with feedback) | `nebula-glass.js` |
-| 65 | Portal Vortex | Objects as windows into a whirlpool world whose eye leans towards the light | 0.39 (0.49 with feedback) | `portal-vortex.js` |
-| 66 | Six-Face Room | Enamel toys reflecting a room of six patterned walls, each moving its own way, seams inked | 0.37 (0.47 with feedback) | `six-face-room.js` |
-| 67 | Painted Sky Chrome | Chrome mirroring a slowly precessing gouache sky, with a stepped-halo sun at the light | 0.36 (0.46 with feedback) | `sky-chrome.js` |
-| 68 | Thunderhead | Wet storm-glazed ceramic under churning clouds, lit in hard cel bands by each lightning strike | 0.38 (0.56 with feedback) | `thunderhead.js` |
-| 69 | Urushi Landscape | Vermilion lacquer mirroring a slowly panning ink-wash mountain scroll, a vermilion sun and gold flecks | 0.44 (0.59 with feedback) | `urushi-landscape.js` |
+| 86 | Dawn Ceramic | Pastel glazed ceramic lit only by a sky that turns from dawn to noon to dusk to starry night | 0.31 (0.47 with feedback) | `dawn-ceramic.js` |
+| 87 | Disco Facets | Mirror tiles on every surface, each flat facet catching a kaleidoscoped dance hall | 0.36 (0.44 with feedback) | `disco-facets.js` |
+| 88 | Nebula Glass | Thick glass lenses holding a swirling nebula, with the light as a four-spiked star inside | 0.31 (0.46 with feedback) | `nebula-glass.js` |
+| 89 | Portal Vortex | Objects as windows into a whirlpool world whose eye leans towards the light | 0.39 (0.49 with feedback) | `portal-vortex.js` |
+| 90 | Six-Face Room | Enamel toys reflecting a room of six patterned walls, each moving its own way, seams inked | 0.37 (0.47 with feedback) | `six-face-room.js` |
+| 91 | Painted Sky Chrome | Chrome mirroring a slowly precessing gouache sky, with a stepped-halo sun at the light | 0.36 (0.46 with feedback) | `sky-chrome.js` |
+| 92 | Thunderhead | Wet storm-glazed ceramic under churning clouds, lit in hard cel bands by each lightning strike | 0.38 (0.56 with feedback) | `thunderhead.js` |
+| 93 | Urushi Landscape | Vermilion lacquer mirroring a slowly panning ink-wash mountain scroll, a vermilion sun and gold flecks | 0.44 (0.59 with feedback) | `urushi-landscape.js` |
 
 ## Too slow, set aside
 

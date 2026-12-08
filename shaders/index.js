@@ -22,6 +22,14 @@ import pastelChalk from './pastel-chalk.js';
 import pointillist from './pointillist.js';
 import sumiE from './sumi-e.js';
 import ukiyoE from './ukiyo-e.js';
+import ebruMarbling from './ebru-marbling.js';
+import eggTempera from './egg-tempera.js';
+import encausticWax from './encaustic-wax.js';
+import frescoPlaster from './fresco-plaster.js';
+import klimtGold from './klimt-gold.js';
+import cubistFacets from './cubist-facets.js';
+import fauveColour from './fauve-colour.js';
+import impressionistLight from './impressionist-light.js';
 // Light & optics
 import opalCel from './opal-cel.js';
 import auroraVeil from './aurora-veil.js';
@@ -40,6 +48,14 @@ import skyScatter from './sky-scatter.js';
 import starSapphire from './star-sapphire.js';
 import tenebrism from './tenebrism.js';
 import velvetSheen from './velvet-sheen.js';
+import brushedAnodized from './brushed-anodized.js';
+import gemFire from './gem-fire.js';
+import labradorite from './labradorite.js';
+import phosphorAfterglow from './phosphor-afterglow.js';
+import photoelastic from './photoelastic.js';
+import crepuscularDust from './crepuscular-dust.js';
+import moireSilk from './moire-silk.js';
+import schlierenPlume from './schlieren-plume.js';
 // Materials & craft
 import stainedGlass from './stained-glass.js';
 import blueWillow from './blue-willow.js';
@@ -68,6 +84,14 @@ import impossibleWeave from './impossible-weave.js';
 import latticeBeyond from './lattice-beyond.js';
 import pocketGalaxy from './pocket-galaxy.js';
 import variniAnamorph from './varini-anamorph.js';
+import aerialRidges from './aerial-ridges.js';
+import drosteTunnel from './droste-tunnel.js';
+import ghostShadows from './ghost-shadows.js';
+import hollowCast from './hollow-cast.js';
+import infinityPortholes from './infinity-portholes.js';
+import kineticShells from './kinetic-shells.js';
+import reverseRooms from './reverse-rooms.js';
+import voxelRelief from './voxel-relief.js';
 // Animated cube maps
 import dawnCeramic from './dawn-ceramic.js';
 import discoFacets from './disco-facets.js';
@@ -98,6 +122,14 @@ export const SHADERS = [
   pointillist,
   sumiE,
   ukiyoE,
+  ebruMarbling,
+  eggTempera,
+  encausticWax,
+  frescoPlaster,
+  klimtGold,
+  cubistFacets,
+  fauveColour,
+  impressionistLight,
   opalCel,
   auroraVeil,
   bioluminescent,
@@ -115,6 +147,14 @@ export const SHADERS = [
   starSapphire,
   tenebrism,
   velvetSheen,
+  brushedAnodized,
+  gemFire,
+  labradorite,
+  phosphorAfterglow,
+  photoelastic,
+  crepuscularDust,
+  moireSilk,
+  schlierenPlume,
   stainedGlass,
   blueWillow,
   cloisonne,
@@ -140,6 +180,14 @@ export const SHADERS = [
   latticeBeyond,
   pocketGalaxy,
   variniAnamorph,
+  aerialRidges,
+  drosteTunnel,
+  ghostShadows,
+  hollowCast,
+  infinityPortholes,
+  kineticShells,
+  reverseRooms,
+  voxelRelief,
   dawnCeramic,
   discoFacets,
   nebulaGlass,

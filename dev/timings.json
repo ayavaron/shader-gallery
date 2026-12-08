@@ -1,1 +1,294 @@
-{"date":"2026-12-08","gpu":"RTX 4060 Ti","note":"one full check-page run, 1920x1080 4x MSAA, gallery scene; other GPU work was running, so treat as relative","ms":{"pop-halftone":[0.50],"copperplate":[0.81],"blueprint":[0.36],"cmyk-rosette":[0.52],"glyph-mosaic":[0.34],"linocut":[0.69],"op-art-lines":[0.35],"ordered-dither":[0.30],"risograph":[0.76],"screenprint-pop":[0.49],"watercolor":[0.92],"charcoal-smudge":[0.70],"crayon-resist":[0.70],"gouache-flat":[0.56],"oil-impasto":[0.54],"pastel-chalk":[0.47],"pointillist":[0.54],"sumi-e":[0.73],"ukiyo-e":[0.38],"opal-cel":[0.45],"aurora-veil":[0.95],"bioluminescent":[1.11],"blacklight-fluor":[0.67],"bokeh-night":[0.42],"caustic-pool":[0.45],"dichroic-glass":[0.47],"holo-foil":[0.33],"neon-tube":[0.44],"prism-dispersion":[0.45],"purkinje-moon":[0.48],"rainbow-mist":[0.40],"retro-beads":[0.35],"sky-scatter":[0.55],"star-sapphire":[0.47],"tenebrism":[1.33],"velvet-sheen":[0.50],"stained-glass":[0.84],"blue-willow":[1.10],"cloisonne":[1.17],"kintsugi":[1.03],"knitwear":[0.48],"marquetry":[0.66],"mosaic-tiles":[0.90],"paper-layers":[0.57],"terrazzo":[1.03],"crt-phosphor":[0.33],"glitch-bands":[0.39],"led-matrix":[0.37],"synthwave-grid":[0.31],"tech-illustration":[0.32],"thermal-cam":[0.47],"topo-map":[0.76],"xray-ghost":[0.78],"bottomless-wells":[0.35],"crater-flip":[0.34],"frozen-depths":[1.15],"hollow-rind":[0.39],"impossible-weave":[0.30],"lattice-beyond":[0.37],"pocket-galaxy":[0.47],"varini-anamorph":[0.30],"dawn-ceramic":[0.31,0.47],"disco-facets":[0.36,0.44],"nebula-glass":[0.31,0.46],"portal-vortex":[0.39,0.49],"six-face-room":[0.37,0.47],"sky-chrome":[0.36,0.46],"thunderhead":[0.38,0.56],"urushi-landscape":[0.44,0.59]}}
+{
+ "date": "2026-12-08",
+ "gpu": "RTX 4060 Ti",
+ "note": "one full check-page run, 1920x1080 4x MSAA, gallery scene; other GPU work was running, so treat as relative; the 24 shaders added later come from a similar run (reworked ones re-timed alone)",
+ "ms": {
+  "pop-halftone": [
+   0.5
+  ],
+  "copperplate": [
+   0.81
+  ],
+  "blueprint": [
+   0.36
+  ],
+  "cmyk-rosette": [
+   0.52
+  ],
+  "glyph-mosaic": [
+   0.34
+  ],
+  "linocut": [
+   0.69
+  ],
+  "op-art-lines": [
+   0.35
+  ],
+  "ordered-dither": [
+   0.3
+  ],
+  "risograph": [
+   0.76
+  ],
+  "screenprint-pop": [
+   0.49
+  ],
+  "watercolor": [
+   0.92
+  ],
+  "charcoal-smudge": [
+   0.7
+  ],
+  "crayon-resist": [
+   0.7
+  ],
+  "gouache-flat": [
+   0.56
+  ],
+  "oil-impasto": [
+   0.54
+  ],
+  "pastel-chalk": [
+   0.47
+  ],
+  "pointillist": [
+   0.54
+  ],
+  "sumi-e": [
+   0.73
+  ],
+  "ukiyo-e": [
+   0.38
+  ],
+  "opal-cel": [
+   0.45
+  ],
+  "aurora-veil": [
+   0.95
+  ],
+  "bioluminescent": [
+   1.11
+  ],
+  "blacklight-fluor": [
+   0.67
+  ],
+  "bokeh-night": [
+   0.42
+  ],
+  "caustic-pool": [
+   0.45
+  ],
+  "dichroic-glass": [
+   0.47
+  ],
+  "holo-foil": [
+   0.33
+  ],
+  "neon-tube": [
+   0.44
+  ],
+  "prism-dispersion": [
+   0.45
+  ],
+  "purkinje-moon": [
+   0.48
+  ],
+  "rainbow-mist": [
+   0.4
+  ],
+  "retro-beads": [
+   0.35
+  ],
+  "sky-scatter": [
+   0.55
+  ],
+  "star-sapphire": [
+   0.47
+  ],
+  "tenebrism": [
+   1.33
+  ],
+  "velvet-sheen": [
+   0.5
+  ],
+  "stained-glass": [
+   0.84
+  ],
+  "blue-willow": [
+   1.1
+  ],
+  "cloisonne": [
+   1.17
+  ],
+  "kintsugi": [
+   1.03
+  ],
+  "knitwear": [
+   0.48
+  ],
+  "marquetry": [
+   0.66
+  ],
+  "mosaic-tiles": [
+   0.9
+  ],
+  "paper-layers": [
+   0.57
+  ],
+  "terrazzo": [
+   1.03
+  ],
+  "crt-phosphor": [
+   0.33
+  ],
+  "glitch-bands": [
+   0.39
+  ],
+  "led-matrix": [
+   0.37
+  ],
+  "synthwave-grid": [
+   0.31
+  ],
+  "tech-illustration": [
+   0.32
+  ],
+  "thermal-cam": [
+   0.47
+  ],
+  "topo-map": [
+   0.76
+  ],
+  "xray-ghost": [
+   0.78
+  ],
+  "bottomless-wells": [
+   0.35
+  ],
+  "crater-flip": [
+   0.34
+  ],
+  "frozen-depths": [
+   1.15
+  ],
+  "hollow-rind": [
+   0.39
+  ],
+  "impossible-weave": [
+   0.3
+  ],
+  "lattice-beyond": [
+   0.37
+  ],
+  "pocket-galaxy": [
+   0.47
+  ],
+  "varini-anamorph": [
+   0.3
+  ],
+  "dawn-ceramic": [
+   0.31,
+   0.47
+  ],
+  "disco-facets": [
+   0.36,
+   0.44
+  ],
+  "nebula-glass": [
+   0.31,
+   0.46
+  ],
+  "portal-vortex": [
+   0.39,
+   0.49
+  ],
+  "six-face-room": [
+   0.37,
+   0.47
+  ],
+  "sky-chrome": [
+   0.36,
+   0.46
+  ],
+  "thunderhead": [
+   0.38,
+   0.56
+  ],
+  "urushi-landscape": [
+   0.44,
+   0.59
+  ],
+  "cubist-facets": [
+   0.64
+  ],
+  "ebru-marbling": [
+   0.5
+  ],
+  "egg-tempera": [
+   0.39
+  ],
+  "encaustic-wax": [
+   0.84
+  ],
+  "fauve-colour": [
+   0.55
+  ],
+  "fresco-plaster": [
+   0.67
+  ],
+  "impressionist-light": [
+   0.5
+  ],
+  "klimt-gold": [
+   0.39
+  ],
+  "brushed-anodized": [
+   0.4
+  ],
+  "crepuscular-dust": [
+   0.47
+  ],
+  "gem-fire": [
+   0.85
+  ],
+  "labradorite": [
+   0.79
+  ],
+  "moire-silk": [
+   0.47
+  ],
+  "phosphor-afterglow": [
+   0.35
+  ],
+  "photoelastic": [
+   0.55
+  ],
+  "schlieren-plume": [
+   0.51
+  ],
+  "aerial-ridges": [
+   0.38
+  ],
+  "droste-tunnel": [
+   0.31
+  ],
+  "ghost-shadows": [
+   0.37
+  ],
+  "hollow-cast": [
+   0.32
+  ],
+  "infinity-portholes": [
+   0.51
+  ],
+  "kinetic-shells": [
+   0.31
+  ],
+  "reverse-rooms": [
+   0.29
+  ],
+  "voxel-relief": [
+   0.32
+  ]
+ }
+}
