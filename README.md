@@ -1,6 +1,6 @@
 # Shader Gallery: non-realistic
 
-A three.js page for making, comparing and collecting non-realistic (NPR) shaders (93 so far). Each shader
+A three.js page for making, comparing and collecting non-realistic (NPR) shaders, plus heightened real-world materials (117 so far). Each shader
 mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
 later three.js project.
 
@@ -222,7 +222,7 @@ Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-s
 
 ## Catalogue
 
-93 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+117 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
 check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
 quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
 Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
@@ -354,6 +354,35 @@ Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it
 | 91 | Painted Sky Chrome | Chrome mirroring a slowly precessing gouache sky, with a stepped-halo sun at the light | 0.36 (0.46 with feedback) | `sky-chrome.js` |
 | 92 | Thunderhead | Wet storm-glazed ceramic under churning clouds, lit in hard cel bands by each lightning strike | 0.38 (0.56 with feedback) | `thunderhead.js` |
 | 93 | Urushi Landscape | Vermilion lacquer mirroring a slowly panning ink-wash mountain scroll, a vermilion sun and gold flecks | 0.44 (0.59 with feedback) | `urushi-landscape.js` |
+
+### Heightened materials
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 94 | Board-Formed Concrete | Cast concrete printed with plank grain, ragged seam fins, gaping bug holes and chamfered form-tie cones | 1.13 | `board-concrete.js` |
+| 95 | Brushed Aluminium | Brushed aluminium plate: a highlight smeared across the grain, fly-cut arcs from the mill, and deep dents that bend the reflections | 0.83 | `brushed-aluminium.js` |
+| 96 | Cinder Block | Concrete masonry units in running bond: pitted porous faces, chunky speckle and deep raked joints | 1.15 | `cinder-block.js` |
+| 97 | Cracked Asphalt | Weathered road: pale stone aggregate standing proud of the tar, oily sheen, and heaved alligator-crack plates with black voids | 1.66 | `cracked-asphalt.js` |
+| 98 | Cracked Clay | A dried-out mud flat: thick clay plates with curled-up rims, split by fissures that go down into the dark | 1.18 | `cracked-clay.js` |
+| 99 | Crown Glass | Old hand-blown window glass: wavy, streaked with ream lines, full of tiny seeds at every depth, faintly lilac | 0.77 | `crown-glass.js` |
+| 100 | Drywall and Tape | Painted drywall: feathered mud humps over taped seams, dimpled and popped screws, and a stippled orange-peel skin | 1.02 | `drywall-tape.js` |
+| 101 | Float Glass | Thick clean float glass: a crisp inverted world inside, green deepening where the path runs long at the edges, sharp window reflections | 0.32 | `float-glass.js` |
+| 102 | Frosted Glass | Sandblasted glass with interlocking rings and medallions cut deep and polished clear, the world sharp only inside the cuts | 0.59 | `frosted-glass.js` |
+| 103 | Garden Loam | Freshly turned potting soil: dark damp crumbs heaped into clods, white perlite, bark bits and pale root hairs | 1.04 | `garden-loam.js` |
+| 104 | Glass Block | A wall of pressed glass blocks: rounded faces sunk between deep mortar joints, fluted backs bending the world into stripes | 0.54 | `glass-block.js` |
+| 105 | Glazed Tile | Cushion-edged ceramic tiles in a deep glossy glaze: pooled dark in the dips, breaking pale over the edges, crazed under the surface, set in deep grout | 1.07 | `glazed-tile.js` |
+| 106 | Hay Bale | Packed golden straw: glossy hollow stalks lying over each other, shaded straw in the gaps, cut ends on the bale face and baling twine biting in | 1.15 | `hay-bale.js` |
+| 107 | Laminate Plank | Printed wood-grain laminate in a staggered layout: razor V-groove bevels, embossed-in-register grain and a satin wear layer | 0.97 | `laminate-plank.js` |
+| 108 | OSB Board | Oriented strand board: wood flakes pressed at every angle in amber resin, with gaps deep enough to catch a fingernail | 0.88 | `osb-board.js` |
+| 109 | Quartersawn Oak | Oiled oak boards sawn from one solid log: long straight grain, pale ray-fleck ribbons across it and pores you could lose a pin in | 1.33 | `quartersawn-oak.js` |
+| 110 | Red Brick | Running-bond fired brick with canyon-deep mortar joints, chipped arrises and kiln-varied colour | 1.23 | `red-brick.js` |
+| 111 | River Gravel | Water-rounded pebbles bedded in sand: slate, quartz, rust and basalt, with wet patches that go dark and glassy | 1.16 | `river-gravel.js` |
+| 112 | Rusted Corrugated | Corrugated steel sheet with deep ribs, old teal paint flaking off in curled patches, and rust blooming and running beneath | 0.92 | `rusted-corrugated.js` |
+| 113 | Troweled Stucco | Sand-float stucco laid in overlapping trowel swirls: stepped plates, ridged lips and a gritty grain | 1.31 | `stucco-trowel.js` |
+| 114 | Terracotta Roof Tiles | Curved barrel tiles lapped in rows: round caps over deep pans, black shadowed lips, lichen and lime bloom | 0.98 | `terracotta-roof.js` |
+| 115 | Veined Marble | Polished Carrara: soft grey veins branching at every scale, crisp at the top and clouding away in layers deep under a glassy polish | 0.84 | `veined-marble.js` |
+| 116 | Walnut End Grain | A butcher block of walnut sticks stood on end: ring arcs, drilled-deep pores, drying checks and sunk glue lines | 1.13 | `walnut-endgrain.js` |
+| 117 | Weathered Barnwood | Silver-grey boards after fifty winters: the soft wood has worn away and the hard rings stand up like corduroy | 1.18 | `weathered-barnwood.js` |
 
 ## Too slow, set aside
 

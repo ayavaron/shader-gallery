@@ -1,7 +1,7 @@
 {
  "date": "2026-12-08",
  "gpu": "RTX 4060 Ti",
- "note": "one full check-page run, 1920x1080 4x MSAA, gallery scene; other GPU work was running, so treat as relative; the 24 shaders added later come from a similar run (reworked ones re-timed alone)",
+ "note": "one full check-page run, 1920x1080 4x MSAA, gallery scene; other GPU work was running, so treat as relative; the 24 shaders added later come from a similar run (reworked ones re-timed alone); the 24 Heightened materials come from one quiet full run",
  "ms": {
   "pop-halftone": [
    0.5
@@ -289,6 +289,78 @@
   ],
   "voxel-relief": [
    0.32
+  ],
+  "red-brick": [
+   1.23
+  ],
+  "board-concrete": [
+   1.13
+  ],
+  "stucco-trowel": [
+   1.31
+  ],
+  "drywall-tape": [
+   1.02
+  ],
+  "laminate-plank": [
+   0.97
+  ],
+  "cinder-block": [
+   1.15
+  ],
+  "terracotta-roof": [
+   0.98
+  ],
+  "cracked-asphalt": [
+   1.66
+  ],
+  "float-glass": [
+   0.32
+  ],
+  "crown-glass": [
+   0.77
+  ],
+  "frosted-glass": [
+   0.59
+  ],
+  "glass-block": [
+   0.54
+  ],
+  "veined-marble": [
+   0.84
+  ],
+  "brushed-aluminium": [
+   0.83
+  ],
+  "rusted-corrugated": [
+   0.92
+  ],
+  "glazed-tile": [
+   1.07
+  ],
+  "quartersawn-oak": [
+   1.33
+  ],
+  "walnut-endgrain": [
+   1.13
+  ],
+  "weathered-barnwood": [
+   1.18
+  ],
+  "osb-board": [
+   0.88
+  ],
+  "hay-bale": [
+   1.15
+  ],
+  "cracked-clay": [
+   1.18
+  ],
+  "garden-loam": [
+   1.04
+  ],
+  "river-gravel": [
+   1.16
   ]
  }
 }

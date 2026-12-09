@@ -101,6 +101,31 @@ import sixFaceRoom from './six-face-room.js';
 import skyChrome from './sky-chrome.js';
 import thunderhead from './thunderhead.js';
 import urushiLandscape from './urushi-landscape.js';
+// Heightened materials
+import boardConcrete from './board-concrete.js';
+import brushedAluminium from './brushed-aluminium.js';
+import cinderBlock from './cinder-block.js';
+import crackedAsphalt from './cracked-asphalt.js';
+import crackedClay from './cracked-clay.js';
+import crownGlass from './crown-glass.js';
+import drywallTape from './drywall-tape.js';
+import floatGlass from './float-glass.js';
+import frostedGlass from './frosted-glass.js';
+import gardenLoam from './garden-loam.js';
+import glassBlock from './glass-block.js';
+import glazedTile from './glazed-tile.js';
+import hayBale from './hay-bale.js';
+import laminatePlank from './laminate-plank.js';
+import osbBoard from './osb-board.js';
+import quartersawnOak from './quartersawn-oak.js';
+import redBrick from './red-brick.js';
+import riverGravel from './river-gravel.js';
+import rustedCorrugated from './rusted-corrugated.js';
+import stuccoTrowel from './stucco-trowel.js';
+import terracottaRoof from './terracotta-roof.js';
+import veinedMarble from './veined-marble.js';
+import walnutEndgrain from './walnut-endgrain.js';
+import weatheredBarnwood from './weathered-barnwood.js';
 
 export const SHADERS = [
   popHalftone,
@@ -196,4 +221,28 @@ export const SHADERS = [
   skyChrome,
   thunderhead,
   urushiLandscape,
+  boardConcrete,
+  brushedAluminium,
+  cinderBlock,
+  crackedAsphalt,
+  crackedClay,
+  crownGlass,
+  drywallTape,
+  floatGlass,
+  frostedGlass,
+  gardenLoam,
+  glassBlock,
+  glazedTile,
+  hayBale,
+  laminatePlank,
+  osbBoard,
+  quartersawnOak,
+  redBrick,
+  riverGravel,
+  rustedCorrugated,
+  stuccoTrowel,
+  terracottaRoof,
+  veinedMarble,
+  walnutEndgrain,
+  weatheredBarnwood,
 ];
