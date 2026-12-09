@@ -1,6 +1,6 @@
 # Shader Gallery: non-realistic
 
-A three.js page for making, comparing and collecting shaders (169 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics and cinematic film looks. Each shader
+A three.js page for making, comparing and collecting shaders (179 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks and analog animation. Each shader
 mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
 later three.js project.
 
@@ -222,7 +222,7 @@ Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-s
 
 ## Catalogue
 
-169 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+179 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
 check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
 quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
 Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
@@ -480,6 +480,26 @@ Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it
 | 167 | Super 8 Home Movie | Sunny toys on a reel from the attic: faded warm colour, fat grain, a frame that weaves and flickers, orange light leaks, scratches and soft focus | 0.46 | `super8-home.js` |
 | 168 | Three-Strip Technicolor | Soundstage lacquer shot on three black-and-white records and printed in cyan, magenta and yellow dye: lush primaries with a faint fringe where the records miss | 0.31 | `technicolor-3strip.js` |
 | 169 | Tilt-Shift Miniature | A tilted lens turns the scene into a tabletop model village: roads, hedges, roofs and trees are pin-sharp in one strip across the frame and melt to soft colour above and below it | 0.37 | `tilt-shift.js` |
+
+### Cel animation
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 170 | Airbrush & Shadow Cels | Feature-film effects passes: two hard shadow cels shot at part exposure so they darken twice where they cross, a painted highlight shape, and a spattered airbrush glow burnt in along the rims | 0.35 | `airbrush-shadow-cel.js` |
+| 171 | Cel Flare | Flat ink-and-paint under a sheet of acetate that catches the rostrum lamps: a glare band, Newton rings where the cel is pressed flat, and dust and scratches lit up inside the sheen | 0.45 | `cel-flare.js` |
+| 172 | Multiplane Glass | A rostrum scene on stacked glass: each form is three clean painted shapes (light, body, shade) on separate panes, every pane dropping a soft offset shadow on the one below, with painted haze behind | 0.41 | `multiplane-glass.js` |
+| 173 | Painted-Back Cel | Gouache brushed onto the underside of a cel: flat fills with brush ridges and thin patches the background glows through, paint that stops short of the ink line, and glossy plastic on top | 0.61 | `painted-back-cel.js` |
+| 174 | Xerox Line | The animator's pencil photocopied straight onto the cel: scratchy thick-and-thin toner lines with dropouts, a rough second contour and hatching that boil on twos, and flat paint that misses the line | 0.50 | `xerox-line.js` |
+
+### Stop motion
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 175 | Boiling Fur | Puppet fur whose nap jumps wherever the animator touched it, so the coat crawls | 0.49 | `boiling-fur.js` |
+| 176 | Cutout Paper | Layered cut and torn paper pieces that get nudged a little between frames | 1.40 | `cutout-paper.js` |
+| 177 | Foam Latex Wear | Painted foam latex puppet skin, rubbed back to bare foam where it gets handled | 0.76 | `foam-latex-wear.js` |
+| 178 | Replacement Seam | Replacement-face puppet: printed parts meet at split lines and swap for mismatched copies | 0.43 | `replacement-seam.js` |
+| 179 | Thumbprint Clay | Plasticine re-sculpted every frame: thumbprints, tool smears and lint that hop on twos | 0.86 | `thumbprint-clay.js` |
 
 ## Too slow, set aside
 

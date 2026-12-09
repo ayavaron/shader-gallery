@@ -187,6 +187,18 @@ import kodachrome from './kodachrome.js';
 import super8Home from './super8-home.js';
 import technicolor3strip from './technicolor-3strip.js';
 import tiltShift from './tilt-shift.js';
+// Cel animation
+import airbrushShadowCel from './airbrush-shadow-cel.js';
+import celFlare from './cel-flare.js';
+import multiplaneGlass from './multiplane-glass.js';
+import paintedBackCel from './painted-back-cel.js';
+import xeroxLine from './xerox-line.js';
+// Stop motion
+import boilingFur from './boiling-fur.js';
+import cutoutPaper from './cutout-paper.js';
+import foamLatexWear from './foam-latex-wear.js';
+import replacementSeam from './replacement-seam.js';
+import thumbprintClay from './thumbprint-clay.js';
 
 export const SHADERS = [
   popHalftone,
@@ -358,4 +370,14 @@ export const SHADERS = [
   super8Home,
   technicolor3strip,
   tiltShift,
+  airbrushShadowCel,
+  celFlare,
+  multiplaneGlass,
+  paintedBackCel,
+  xeroxLine,
+  boilingFur,
+  cutoutPaper,
+  foamLatexWear,
+  replacementSeam,
+  thumbprintClay,
 ];

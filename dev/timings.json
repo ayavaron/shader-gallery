@@ -520,6 +520,36 @@
   ],
   "infrared-aerochrome": [
    0.56
+  ],
+  "cel-flare": [
+   0.45
+  ],
+  "painted-back-cel": [
+   0.61
+  ],
+  "multiplane-glass": [
+   0.41
+  ],
+  "xerox-line": [
+   0.5
+  ],
+  "airbrush-shadow-cel": [
+   0.35
+  ],
+  "thumbprint-clay": [
+   0.86
+  ],
+  "boiling-fur": [
+   0.49
+  ],
+  "replacement-seam": [
+   0.43
+  ],
+  "foam-latex-wear": [
+   0.76
+  ],
+  "cutout-paper": [
+   1.4
   ]
  }
 }
