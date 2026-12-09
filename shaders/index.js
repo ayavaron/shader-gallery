@@ -126,6 +126,11 @@ import terracottaRoof from './terracotta-roof.js';
 import veinedMarble from './veined-marble.js';
 import walnutEndgrain from './walnut-endgrain.js';
 import weatheredBarnwood from './weathered-barnwood.js';
+// Cloud surfaces
+import cumulusBillow from './cumulus-billow.js';
+import iridescentPileus from './iridescent-pileus.js';
+import mackerelSky from './mackerel-sky.js';
+import mammatusPouch from './mammatus-pouch.js';
 
 export const SHADERS = [
   popHalftone,
@@ -245,4 +250,8 @@ export const SHADERS = [
   veinedMarble,
   walnutEndgrain,
   weatheredBarnwood,
+  cumulusBillow,
+  iridescentPileus,
+  mackerelSky,
+  mammatusPouch,
 ];

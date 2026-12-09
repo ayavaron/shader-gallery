@@ -1,6 +1,6 @@
 # Shader Gallery: non-realistic
 
-A three.js page for making, comparing and collecting non-realistic (NPR) shaders, plus heightened real-world materials (117 so far). Each shader
+A three.js page for making, comparing and collecting non-realistic (NPR) shaders, plus heightened real-world materials (121 so far). Each shader
 mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
 later three.js project.
 
@@ -222,7 +222,7 @@ Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-s
 
 ## Catalogue
 
-117 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+121 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
 check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
 quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
 Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
@@ -383,6 +383,15 @@ Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it
 | 115 | Veined Marble | Polished Carrara: soft grey veins branching at every scale, crisp at the top and clouding away in layers deep under a glassy polish | 0.84 | `veined-marble.js` |
 | 116 | Walnut End Grain | A butcher block of walnut sticks stood on end: ring arcs, drilled-deep pores, drying checks and sunk glue lines | 1.13 | `walnut-endgrain.js` |
 | 117 | Weathered Barnwood | Silver-grey boards after fifty winters: the soft wood has worn away and the hard rings stand up like corduroy | 1.18 | `weathered-barnwood.js` |
+
+### Cloud surfaces
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 118 | Cumulus Billow | Fair-weather cumulus: a few big heaps carrying smaller billows, sunlit tops melting into grey-blue bases, frayed edges and a silver lining against the light | 0.92 | `cumulus-billow.js` |
+| 119 | Iridescent Pileus | A lenticular cap cloud: smooth stacked sheets like a pile of plates, with pastel pink and green iridescence blooming near the light | 0.47 | `iridescent-pileus.js` |
+| 120 | Mackerel Sky | Altocumulus like fish scales: small soft puffs in uneven rows with blue showing between, frayed at the edges and thin enough to glow | 1.10 | `mackerel-sky.js` |
+| 121 | Mammatus Pouch | Mammatus at sunset: soft sagging pouches of every size running into each other, orange where the low sun rakes them, violet in the folds | 1.03 | `mammatus-pouch.js` |
 
 ## Too slow, set aside
 
