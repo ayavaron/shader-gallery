@@ -9,6 +9,7 @@ import { createSharedUniforms, createMaterial, createOutlineMaterial, prepareOut
 
 // With ?ids the registry isn't loaded at all, so a broken shaders/index.js can't stop a check.
 const q = new URLSearchParams(location.search);
+const T0 = q.has('t') ? Number(q.get('t')) : 1.7; // ?t=3.2 renders the thumbnails at another time
 const ids = q.get('ids')
   ? q.get('ids').split(',').map((s) => s.trim()).filter(Boolean)
   : (await import('../shaders/index.js')).SHADERS.map((s) => s.id);
@@ -46,7 +47,7 @@ const camera = new THREE.PerspectiveCamera(36, W / H, 0.05, 100);
 camera.position.set(5.6, 3.6, 7.0);
 camera.lookAt(0, 0.75, 0);
 const shared = createSharedUniforms();
-shared.uTime.value = 1.7;
+shared.uTime.value = T0;
 
 const meshes = [];
 function addMesh(geo, x, z, y, rot) {
@@ -177,7 +178,7 @@ function timeIt(feedback = false) {
   const ms = (performance.now() - t0) / 90;
   renderer.setRenderTarget(null);
   target.dispose();
-  shared.uTime.value = 1.7;
+  shared.uTime.value = T0;
   return ms;
 }
 
@@ -221,7 +222,7 @@ async function run() {
       rig.setMode('feedback');
       for (let i = 0; i < 120; i++) { shared.uTime.value += 1 / 60; rig.update(1 / 60); }
       const fb = snapshot(FRONT, 'front-lit · feedback after 2 s (seeded from the image)');
-      shared.uTime.value = 1.7;
+      shared.uTime.value = T0;
       envRow = [img, fb];
     }
     if (shaderErrors.length) {

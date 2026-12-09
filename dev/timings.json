@@ -373,6 +373,153 @@
   ],
   "iridescent-pileus": [
    0.47
+  ],
+  "cirrus-fallstreak": [
+   0.68
+  ],
+  "kelvin-helmholtz": [
+   0.56
+  ],
+  "noctilucent-veil": [
+   0.69
+  ],
+  "sunset-underlit": [
+   0.74
+  ],
+  "incense-wisps": [
+   0.64
+  ],
+  "smoke-flare": [
+   0.83
+  ],
+  "campfire-smoke": [
+   0.87
+  ],
+  "dry-ice-fog": [
+   0.74
+  ],
+  "ember-bed": [
+   0.94
+  ],
+  "licking-flames": [
+   0.51
+  ],
+  "gas-burner": [
+   0.35
+  ],
+  "burning-front": [
+   0.74
+  ],
+  "ink-bloom": [
+   0.7
+  ],
+  "dye-tendrils": [
+   0.7
+  ],
+  "milk-burst": [
+   1.05
+  ],
+  "stratified-dye": [
+   0.45
+  ],
+  "peony-chrysanthemum": [
+   0.72
+  ],
+  "willow-brocade": [
+   1.01
+  ],
+  "crossette-strobe": [
+   1.07
+  ],
+  "ring-palm": [
+   1.06
+  ],
+  "sparkler": [
+   0.9
+  ],
+  "catherine-wheel": [
+   0.41
+  ],
+  "fountain-gerb": [
+   0.92
+  ],
+  "thermite-flare": [
+   0.93
+  ],
+  "phantom-colonnade": [
+   0.43
+  ],
+  "slow-glass": [
+   0.25,
+   0.36
+  ],
+  "stepped-refraction": [
+   0.39,
+   0.46
+  ],
+  "shade-caustics": [
+   0.45
+  ],
+  "light-recall": [
+   0.24
+  ],
+  "umbra-mirror": [
+   0.25,
+   0.32
+  ],
+  "viewer-lens": [
+   0.38
+  ],
+  "dark-lamp": [
+   0.27
+  ],
+  "golden-hour": [
+   0.46
+  ],
+  "noir-blinds": [
+   0.45
+  ],
+  "neon-rain-night": [
+   0.45
+  ],
+  "rembrandt-key": [
+   0.34
+  ],
+  "candlelit-interior": [
+   0.43
+  ],
+  "moonlit-blue": [
+   0.34
+  ],
+  "overcast-softbox": [
+   0.34
+  ],
+  "underwater-shafts": [
+   0.52
+  ],
+  "kodachrome": [
+   0.4
+  ],
+  "technicolor-3strip": [
+   0.31
+  ],
+  "bleach-bypass": [
+   0.55
+  ],
+  "cinestill-halation": [
+   0.35
+  ],
+  "anamorphic-flare": [
+   0.33
+  ],
+  "super8-home": [
+   0.46
+  ],
+  "tilt-shift": [
+   0.37
+  ],
+  "infrared-aerochrome": [
+   0.56
   ]
  }
 }

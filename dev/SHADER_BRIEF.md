@@ -45,7 +45,7 @@ own list of files.
 Use the built-in browser tools (`mcp__Claude_Browser__*`):
 
 1. `tabs_create`, then `navigate` **your own tab** to
-   `http://localhost:8821/dev/check.html?ids=<your ids, comma-separated>` (you can check one at a time too).
+   `http://localhost:8821/dev/check.html?ids=<your ids, comma-separated>` (you can check one at a time too). Add `&t=3.2` to render at another `uTime`, to judge animation; the gallery only lists registered shaders.
 2. `get_page_text` gives compile errors (with source lines), definition problems and ms per shader.
 3. Look at the thumbnails with `computer` screenshot/zoom (scroll down for more), judge them honestly,
    and iterate until every shader is ✓ and looks good.

@@ -131,6 +131,62 @@ import cumulusBillow from './cumulus-billow.js';
 import iridescentPileus from './iridescent-pileus.js';
 import mackerelSky from './mackerel-sky.js';
 import mammatusPouch from './mammatus-pouch.js';
+import cirrusFallstreak from './cirrus-fallstreak.js';
+import kelvinHelmholtz from './kelvin-helmholtz.js';
+import noctilucentVeil from './noctilucent-veil.js';
+import sunsetUnderlit from './sunset-underlit.js';
+// Smoke
+import campfireSmoke from './campfire-smoke.js';
+import dryIceFog from './dry-ice-fog.js';
+import incenseWisps from './incense-wisps.js';
+import smokeFlare from './smoke-flare.js';
+// Fire
+import burningFront from './burning-front.js';
+import emberBed from './ember-bed.js';
+import gasBurner from './gas-burner.js';
+import lickingFlames from './licking-flames.js';
+// Fireworks
+import crossetteStrobe from './crossette-strobe.js';
+import peonyChrysanthemum from './peony-chrysanthemum.js';
+import ringPalm from './ring-palm.js';
+import willowBrocade from './willow-brocade.js';
+// Pyrotechnics
+import catherineWheel from './catherine-wheel.js';
+import fountainGerb from './fountain-gerb.js';
+import sparkler from './sparkler.js';
+import thermiteFlare from './thermite-flare.js';
+// Dye in water
+import dyeTendrils from './dye-tendrils.js';
+import inkBloom from './ink-bloom.js';
+import milkBurst from './milk-burst.js';
+import stratifiedDye from './stratified-dye.js';
+// Impossible optics
+import darkLamp from './dark-lamp.js';
+import lightRecall from './light-recall.js';
+import phantomColonnade from './phantom-colonnade.js';
+import shadeCaustics from './shade-caustics.js';
+import slowGlass from './slow-glass.js';
+import steppedRefraction from './stepped-refraction.js';
+import umbraMirror from './umbra-mirror.js';
+import viewerLens from './viewer-lens.js';
+// Cinematic lighting
+import candlelitInterior from './candlelit-interior.js';
+import goldenHour from './golden-hour.js';
+import moonlitBlue from './moonlit-blue.js';
+import neonRainNight from './neon-rain-night.js';
+import noirBlinds from './noir-blinds.js';
+import overcastSoftbox from './overcast-softbox.js';
+import rembrandtKey from './rembrandt-key.js';
+import underwaterShafts from './underwater-shafts.js';
+// Film & lens
+import anamorphicFlare from './anamorphic-flare.js';
+import bleachBypass from './bleach-bypass.js';
+import cinestillHalation from './cinestill-halation.js';
+import infraredAerochrome from './infrared-aerochrome.js';
+import kodachrome from './kodachrome.js';
+import super8Home from './super8-home.js';
+import technicolor3strip from './technicolor-3strip.js';
+import tiltShift from './tilt-shift.js';
 
 export const SHADERS = [
   popHalftone,
@@ -254,4 +310,52 @@ export const SHADERS = [
   iridescentPileus,
   mackerelSky,
   mammatusPouch,
+  cirrusFallstreak,
+  kelvinHelmholtz,
+  noctilucentVeil,
+  sunsetUnderlit,
+  campfireSmoke,
+  dryIceFog,
+  incenseWisps,
+  smokeFlare,
+  burningFront,
+  emberBed,
+  gasBurner,
+  lickingFlames,
+  crossetteStrobe,
+  peonyChrysanthemum,
+  ringPalm,
+  willowBrocade,
+  catherineWheel,
+  fountainGerb,
+  sparkler,
+  thermiteFlare,
+  dyeTendrils,
+  inkBloom,
+  milkBurst,
+  stratifiedDye,
+  darkLamp,
+  lightRecall,
+  phantomColonnade,
+  shadeCaustics,
+  slowGlass,
+  steppedRefraction,
+  umbraMirror,
+  viewerLens,
+  candlelitInterior,
+  goldenHour,
+  moonlitBlue,
+  neonRainNight,
+  noirBlinds,
+  overcastSoftbox,
+  rembrandtKey,
+  underwaterShafts,
+  anamorphicFlare,
+  bleachBypass,
+  cinestillHalation,
+  infraredAerochrome,
+  kodachrome,
+  super8Home,
+  technicolor3strip,
+  tiltShift,
 ];

@@ -13,7 +13,9 @@ INDEX = SHADERS / 'index.js'
 SKIP = {'common.js', 'material.js', 'index.js', 'envmap.js'}
 FAMILY_ORDER = ['Print & graphic', 'Painterly', 'Light & optics', 'Materials & craft',
                 'Signals & abstraction', 'Depth illusions', 'Animated cube maps',
-                'Heightened materials', 'Cloud surfaces']
+                'Heightened materials', 'Cloud surfaces', 'Smoke',
+                'Fire', 'Fireworks', 'Pyrotechnics', 'Dye in water', 'Impossible optics',
+                'Cinematic lighting', 'Film & lens']
 
 previous = re.findall(r"from '\./([\w-]+)\.js'", INDEX.read_text(encoding='utf8')) if INDEX.exists() else []
 
