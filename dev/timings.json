@@ -96,7 +96,7 @@
   "rainbow-mist": [
    0.4
   ],
-  "retro-beads": [
+  "hivis-chevrons": [
    0.35
   ],
   "sky-scatter": [
@@ -550,6 +550,18 @@
   ],
   "cutout-paper": [
    1.4
+  ],
+  "bead-sheeting": [
+   0.33
+  ],
+  "prismatic-sheeting": [
+   0.36
+  ],
+  "prism-reflector": [
+   0.32
+  ],
+  "heiligenschein-dew": [
+   0.49
   ]
  }
-}
+}

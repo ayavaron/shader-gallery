@@ -1,6 +1,6 @@
 # Shader Gallery: non-realistic
 
-A three.js page for making, comparing and collecting shaders (179 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks and analog animation. Each shader
+A three.js page for making, comparing and collecting shaders (183 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks and analog animation. Each shader
 mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
 later three.js project.
 
@@ -222,7 +222,7 @@ Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-s
 
 ## Catalogue
 
-179 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+183 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
 check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
 quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
 Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
@@ -280,226 +280,230 @@ Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it
 | 37 | Prism Dispersion | Glass that bends a striped studio backdrop and splits it into R/G/B at the rim | 0.45 | `prism-dispersion.js` |
 | 38 | Purkinje Moonlight | Night vision: reds die to black and blue-greens glow as the light fades, with soft edges, rod grain and a silver rim | 0.48 | `purkinje-moon.js` |
 | 39 | Rainbow Mist | Forms made of lit mist: a double rainbow hangs in the scene opposite the light, ice halos ring it when you look toward it | 0.40 | `rainbow-mist.js` |
-| 40 | Retro Beads | Hi-vis safety tape: fluorescent body, silver chevrons and glass beads that blaze only when the light sits near your eye | 0.35 | `retro-beads.js` |
-| 41 | Sky Scatter | Every object wears its own atmosphere: blue noon facing the light, a sunset terminator, a pink twilight belt and stars on the night side | 0.55 | `sky-scatter.js` |
-| 42 | Star Sapphire | Cabochon gem with a six-ray star that glides under the light, hexagonal growth zoning and a lit far side | 0.47 | `star-sapphire.js` |
-| 43 | Tenebrism | Caravaggio cellar light: one shaft of light, forms sinking into black, cracked varnish over warm earth paint | 1.33 | `tenebrism.js` |
-| 44 | Velvet Sheen | Crushed velvet: grazing-angle sheen, deep saturated shadows, patchy pile direction and fibre glitter | 0.50 | `velvet-sheen.js` |
-| 45 | Brushed Anodized | Lathe-turned aluminium in a two-colour dip anodise: the highlight stretches into a bright band across the brushing | 0.40 | `brushed-anodized.js` |
-| 46 | Gem Fire | Brilliant-cut facets that each wink on and off: white flashes, spectral fire at the edge of a flash, and black between | 0.85 | `gem-fire.js` |
-| 47 | Labradorite | Dull grey stone until the angle is right, then whole twin bands flash electric blue, green and gold from inside | 0.79 | `labradorite.js` |
-| 48 | Phosphor Afterglow | Glow-in-the-dark paint: a torch beam spirals round each form and leaves a trail that cools from white-green to teal to deep blue | 0.35 | `phosphor-afterglow.js` |
-| 49 | Photoelastic | Clear plastic between crossed polarisers: stress fringes crowd around the load points and a dark cross sweeps as the polariser turns | 0.55 | `photoelastic.js` |
-| 50 | Crepuscular Dust | Golden shafts fan out from the light through a dusky blue room, with slow dust motes sparking wherever a beam passes | 0.47 | `crepuscular-dust.js` |
-| 51 | Moire Silk | Watered silk: two ribbed layers pressed slightly out of step beat into long wavy wood-grain watermark lines over a ribbed, shimmering sheen | 0.47 | `moire-silk.js` |
-| 52 | Schlieren Plume | Colour schlieren photograph: hot air rising in columns shows up as vivid hue-coded streaks of bent light across calm single-tint forms | 0.51 | `schlieren-plume.js` |
+| 40 | Sky Scatter | Every object wears its own atmosphere: blue noon facing the light, a sunset terminator, a pink twilight belt and stars on the night side | 0.55 | `sky-scatter.js` |
+| 41 | Star Sapphire | Cabochon gem with a six-ray star that glides under the light, hexagonal growth zoning and a lit far side | 0.47 | `star-sapphire.js` |
+| 42 | Tenebrism | Caravaggio cellar light: one shaft of light, forms sinking into black, cracked varnish over warm earth paint | 1.33 | `tenebrism.js` |
+| 43 | Velvet Sheen | Crushed velvet: grazing-angle sheen, deep saturated shadows, patchy pile direction and fibre glitter | 0.50 | `velvet-sheen.js` |
+| 44 | Brushed Anodized | Lathe-turned aluminium in a two-colour dip anodise: the highlight stretches into a bright band across the brushing | 0.40 | `brushed-anodized.js` |
+| 45 | Gem Fire | Brilliant-cut facets that each wink on and off: white flashes, spectral fire at the edge of a flash, and black between | 0.85 | `gem-fire.js` |
+| 46 | Labradorite | Dull grey stone until the angle is right, then whole twin bands flash electric blue, green and gold from inside | 0.79 | `labradorite.js` |
+| 47 | Phosphor Afterglow | Glow-in-the-dark paint: a torch beam spirals round each form and leaves a trail that cools from white-green to teal to deep blue | 0.35 | `phosphor-afterglow.js` |
+| 48 | Photoelastic | Clear plastic between crossed polarisers: stress fringes crowd around the load points and a dark cross sweeps as the polariser turns | 0.55 | `photoelastic.js` |
+| 49 | Crepuscular Dust | Golden shafts fan out from the light through a dusky blue room, with slow dust motes sparking wherever a beam passes | 0.47 | `crepuscular-dust.js` |
+| 50 | Moire Silk | Watered silk: two ribbed layers pressed slightly out of step beat into long wavy wood-grain watermark lines over a ribbed, shimmering sheen | 0.47 | `moire-silk.js` |
+| 51 | Schlieren Plume | Colour schlieren photograph: hot air rising in columns shows up as vivid hue-coded streaks of bent light across calm single-tint forms | 0.51 | `schlieren-plume.js` |
+| 52 | Bead Sheeting | Road-sign sheeting: matte by day, blazing with bead sparkle in the headlamp beam | 0.33 | `bead-sheeting.js` |
+| 53 | Heiligenschein Dew | Dewy turf with a glowing halo around the shadow of your own head | 0.49 | `heiligenschein-dew.js` |
+| 54 | Hi-Vis Chevrons | Hi-vis safety tape: fluorescent body with bold silver chevron bands | 0.35 | `hivis-chevrons.js` |
+| 55 | Prism Reflector | Ruby bike-reflector plastic: hexagonal cube-corner pods that light up from within when the light sits at your eye | 0.32 | `prism-reflector.js` |
+| 56 | Prismatic Sheeting | Diamond-grade cube-corner sheeting: sealed cells that blaze and shimmer in the headlamp beam | 0.36 | `prismatic-sheeting.js` |
 
 ### Materials & craft
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 53 | Stained Glass | Jewel-tone Voronoi panes in lead came, glowing when backlit | 0.84 | `stained-glass.js` |
-| 54 | Blue Willow | Glossy white porcelain hand-painted in cobalt: rosettes, scrolls and pearl waves, with glaze pooling and fine crackle | 1.10 | `blue-willow.js` |
-| 55 | Cloisonné | Glassy enamel poured between raised gold wire, flowing in warped gyroid cells with deep, jewel-dark centres | 1.17 | `cloisonne.js` |
-| 56 | Kintsugi | Dark satin ceramic mended with gold: wandering, tapering cracks and hairline branches, glinting as the light moves | 1.03 | `kintsugi.js` |
-| 57 | Knitwear | Chunky stockinette wool in two-colour stripes: plied V-stitches, deep gaps between rows and a fuzzy lit halo | 0.48 | `knitwear.js` |
-| 58 | Marquetry | Harlequin veneers of six woods, each with its own growth rings, grain and pores, under warm glossy varnish | 0.66 | `marquetry.js` |
-| 59 | Roman Mosaic | Hand-set stone tesserae in dark grout, each tile tilted a little so it flashes differently, in a limited stone palette | 0.90 | `mosaic-tiles.js` |
-| 60 | Paper Layers | The form cut into stacked sheets of tinted paper: lit flat ledges, pale cut edges and soft shadows under every step | 0.57 | `paper-layers.js` |
-| 61 | Terrazzo | Angular stone chips in three sizes scattered through warm cement, honed flat and polished to a soft mirror sheen | 1.03 | `terrazzo.js` |
+| 57 | Stained Glass | Jewel-tone Voronoi panes in lead came, glowing when backlit | 0.84 | `stained-glass.js` |
+| 58 | Blue Willow | Glossy white porcelain hand-painted in cobalt: rosettes, scrolls and pearl waves, with glaze pooling and fine crackle | 1.10 | `blue-willow.js` |
+| 59 | Cloisonné | Glassy enamel poured between raised gold wire, flowing in warped gyroid cells with deep, jewel-dark centres | 1.17 | `cloisonne.js` |
+| 60 | Kintsugi | Dark satin ceramic mended with gold: wandering, tapering cracks and hairline branches, glinting as the light moves | 1.03 | `kintsugi.js` |
+| 61 | Knitwear | Chunky stockinette wool in two-colour stripes: plied V-stitches, deep gaps between rows and a fuzzy lit halo | 0.48 | `knitwear.js` |
+| 62 | Marquetry | Harlequin veneers of six woods, each with its own growth rings, grain and pores, under warm glossy varnish | 0.66 | `marquetry.js` |
+| 63 | Roman Mosaic | Hand-set stone tesserae in dark grout, each tile tilted a little so it flashes differently, in a limited stone palette | 0.90 | `mosaic-tiles.js` |
+| 64 | Paper Layers | The form cut into stacked sheets of tinted paper: lit flat ledges, pale cut edges and soft shadows under every step | 0.57 | `paper-layers.js` |
+| 65 | Terrazzo | Angular stone chips in three sizes scattered through warm cement, honed flat and polished to a soft mirror sheen | 1.03 | `terrazzo.js` |
 
 ### Signals & abstraction
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 62 | CRT Phosphor | Phosphor triads, scanlines and a dithered retro palette with bloom on the brights | 0.33 | `crt-phosphor.js` |
-| 63 | Glitch Bands | Datamosh: horizontal bands slide the shading sideways, channels split, blocks crush in bursts | 0.39 | `glitch-bands.js` |
-| 64 | LED Matrix | A dot-matrix billboard: round LEDs on a screen grid, stepped brightness, unlit diodes still glowing faintly | 0.37 | `led-matrix.js` |
-| 65 | Synthwave Grid | Neon world-space grid over dark violet surfaces, a sunset by height and horizon haze | 0.31 | `synthwave-grid.js` |
-| 66 | Technical Illustration | Gooch warm and cool shading with crisp silhouette, crease lines and a clean highlight | 0.32 | `tech-illustration.js` |
-| 67 | Thermal Camera | Iron-palette false colour from lighting plus drifting body heat, with sensor grain | 0.47 | `thermal-cam.js` |
-| 68 | Topo Map | Contour lines of world height on a tinted, hill-shaded survey sheet | 0.76 | `topo-map.js` |
-| 69 | X-Ray Ghost | Fresnel glow and hidden inner structure on a dark film negative | 0.78 | `xray-ghost.js` |
+| 66 | CRT Phosphor | Phosphor triads, scanlines and a dithered retro palette with bloom on the brights | 0.33 | `crt-phosphor.js` |
+| 67 | Glitch Bands | Datamosh: horizontal bands slide the shading sideways, channels split, blocks crush in bursts | 0.39 | `glitch-bands.js` |
+| 68 | LED Matrix | A dot-matrix billboard: round LEDs on a screen grid, stepped brightness, unlit diodes still glowing faintly | 0.37 | `led-matrix.js` |
+| 69 | Synthwave Grid | Neon world-space grid over dark violet surfaces, a sunset by height and horizon haze | 0.31 | `synthwave-grid.js` |
+| 70 | Technical Illustration | Gooch warm and cool shading with crisp silhouette, crease lines and a clean highlight | 0.32 | `tech-illustration.js` |
+| 71 | Thermal Camera | Iron-palette false colour from lighting plus drifting body heat, with sensor grain | 0.47 | `thermal-cam.js` |
+| 72 | Topo Map | Contour lines of world height on a tinted, hill-shaded survey sheet | 0.76 | `topo-map.js` |
+| 73 | X-Ray Ghost | Fresnel glow and hidden inner structure on a dark film negative | 0.78 | `xray-ghost.js` |
 
 ### Depth illusions
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 70 | Bottomless Wells | Round shafts bored straight down into the solid, with masonry courses, a real shadow line and light rising from far below | 0.35 | `bottomless-wells.js` |
-| 71 | Crater Flip | Studs that turn into dimples as a wave passes: every depth cue (shading, cast shadow, parallax) flips together | 0.34 | `crater-flip.js` |
-| 72 | Frozen Depths | Lake ice: columns of white gas bubbles frozen at six depths, and crack sheets hanging down into the blue | 1.15 | `frozen-depths.js` |
-| 73 | Hollow Rind | The solid becomes a peeled ribbon winding around nothing; through the gaps you see its own far side | 0.39 | `hollow-rind.js` |
-| 74 | Impossible Weave | Three families of straps, each passing over the next in a circle that cannot exist: A over B over C over A | 0.30 | `impossible-weave.js` |
-| 75 | Lattice Beyond | Every object is a window onto one endless scaffold that stays put in the world, warm near, blue far, lit by the scene light | 0.37 | `lattice-beyond.js` |
-| 76 | Pocket Galaxy | Dark glass with a spiral galaxy turning in its core, ray-marched so it sits truly inside | 0.47 | `pocket-galaxy.js` |
-| 77 | Anamorphic Rings | Paint scattered over every object snaps into flat floating rings from one viewpoint, and the rings cast a real shadow | 0.30 | `varini-anamorph.js` |
-| 78 | Aerial Ridges | Aerial perspective inside a solid: six mountain ridges recede into haze behind the surface, with the scene light as their sun | 0.38 | `aerial-ridges.js` |
-| 79 | Droste Tunnel | A twisting polygonal shaft bored through each object along your line of sight: its far end follows you wherever you stand | 0.31 | `droste-tunnel.js` |
-| 80 | Ghost Shadows | Shadow-only depth: invisible glass beads, rings and rods hover over the surface, known only by the shadows they drop | 0.37 | `ghost-shadows.js` |
-| 81 | Hollow Cast | The hollow-face illusion: every solid is shaded as the empty mould of itself, a cavity that seems to turn against you as you orbit | 0.32 | `hollow-cast.js` |
-| 82 | Infinity Portholes | Round infinity mirrors set into dark metal: a ring of lamps repeats down each one, shrinking and sliding with your eye | 0.51 | `infinity-portholes.js` |
-| 83 | Kinetic Shells | Kinetic depth: still, it is a scatter of dots; turning, three nested transparent globes appear inside the solid | 0.31 | `kinetic-shells.js` |
-| 84 | Reverse Rooms | A reverspective doll house: lamp-lit rooms inside the solid whose perspective turns the wrong way as you move | 0.29 | `reverse-rooms.js` |
-| 85 | Voxel Relief | Smooth forms that look built from stacked cubes: a per-pixel grid walk under the surface finds real cube faces, with true parallax | 0.32 | `voxel-relief.js` |
+| 74 | Bottomless Wells | Round shafts bored straight down into the solid, with masonry courses, a real shadow line and light rising from far below | 0.35 | `bottomless-wells.js` |
+| 75 | Crater Flip | Studs that turn into dimples as a wave passes: every depth cue (shading, cast shadow, parallax) flips together | 0.34 | `crater-flip.js` |
+| 76 | Frozen Depths | Lake ice: columns of white gas bubbles frozen at six depths, and crack sheets hanging down into the blue | 1.15 | `frozen-depths.js` |
+| 77 | Hollow Rind | The solid becomes a peeled ribbon winding around nothing; through the gaps you see its own far side | 0.39 | `hollow-rind.js` |
+| 78 | Impossible Weave | Three families of straps, each passing over the next in a circle that cannot exist: A over B over C over A | 0.30 | `impossible-weave.js` |
+| 79 | Lattice Beyond | Every object is a window onto one endless scaffold that stays put in the world, warm near, blue far, lit by the scene light | 0.37 | `lattice-beyond.js` |
+| 80 | Pocket Galaxy | Dark glass with a spiral galaxy turning in its core, ray-marched so it sits truly inside | 0.47 | `pocket-galaxy.js` |
+| 81 | Anamorphic Rings | Paint scattered over every object snaps into flat floating rings from one viewpoint, and the rings cast a real shadow | 0.30 | `varini-anamorph.js` |
+| 82 | Aerial Ridges | Aerial perspective inside a solid: six mountain ridges recede into haze behind the surface, with the scene light as their sun | 0.38 | `aerial-ridges.js` |
+| 83 | Droste Tunnel | A twisting polygonal shaft bored through each object along your line of sight: its far end follows you wherever you stand | 0.31 | `droste-tunnel.js` |
+| 84 | Ghost Shadows | Shadow-only depth: invisible glass beads, rings and rods hover over the surface, known only by the shadows they drop | 0.37 | `ghost-shadows.js` |
+| 85 | Hollow Cast | The hollow-face illusion: every solid is shaded as the empty mould of itself, a cavity that seems to turn against you as you orbit | 0.32 | `hollow-cast.js` |
+| 86 | Infinity Portholes | Round infinity mirrors set into dark metal: a ring of lamps repeats down each one, shrinking and sliding with your eye | 0.51 | `infinity-portholes.js` |
+| 87 | Kinetic Shells | Kinetic depth: still, it is a scatter of dots; turning, three nested transparent globes appear inside the solid | 0.31 | `kinetic-shells.js` |
+| 88 | Reverse Rooms | A reverspective doll house: lamp-lit rooms inside the solid whose perspective turns the wrong way as you move | 0.29 | `reverse-rooms.js` |
+| 89 | Voxel Relief | Smooth forms that look built from stacked cubes: a per-pixel grid walk under the surface finds real cube faces, with true parallax | 0.32 | `voxel-relief.js` |
 
 ### Animated cube maps
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 86 | Dawn Ceramic | Pastel glazed ceramic lit only by a sky that turns from dawn to noon to dusk to starry night | 0.31 (0.47 with feedback) | `dawn-ceramic.js` |
-| 87 | Disco Facets | Mirror tiles on every surface, each flat facet catching a kaleidoscoped dance hall | 0.36 (0.44 with feedback) | `disco-facets.js` |
-| 88 | Nebula Glass | Thick glass lenses holding a swirling nebula, with the light as a four-spiked star inside | 0.31 (0.46 with feedback) | `nebula-glass.js` |
-| 89 | Portal Vortex | Objects as windows into a whirlpool world whose eye leans towards the light | 0.39 (0.49 with feedback) | `portal-vortex.js` |
-| 90 | Six-Face Room | Enamel toys reflecting a room of six patterned walls, each moving its own way, seams inked | 0.37 (0.47 with feedback) | `six-face-room.js` |
-| 91 | Painted Sky Chrome | Chrome mirroring a slowly precessing gouache sky, with a stepped-halo sun at the light | 0.36 (0.46 with feedback) | `sky-chrome.js` |
-| 92 | Thunderhead | Wet storm-glazed ceramic under churning clouds, lit in hard cel bands by each lightning strike | 0.38 (0.56 with feedback) | `thunderhead.js` |
-| 93 | Urushi Landscape | Vermilion lacquer mirroring a slowly panning ink-wash mountain scroll, a vermilion sun and gold flecks | 0.44 (0.59 with feedback) | `urushi-landscape.js` |
+| 90 | Dawn Ceramic | Pastel glazed ceramic lit only by a sky that turns from dawn to noon to dusk to starry night | 0.31 (0.47 with feedback) | `dawn-ceramic.js` |
+| 91 | Disco Facets | Mirror tiles on every surface, each flat facet catching a kaleidoscoped dance hall | 0.36 (0.44 with feedback) | `disco-facets.js` |
+| 92 | Nebula Glass | Thick glass lenses holding a swirling nebula, with the light as a four-spiked star inside | 0.31 (0.46 with feedback) | `nebula-glass.js` |
+| 93 | Portal Vortex | Objects as windows into a whirlpool world whose eye leans towards the light | 0.39 (0.49 with feedback) | `portal-vortex.js` |
+| 94 | Six-Face Room | Enamel toys reflecting a room of six patterned walls, each moving its own way, seams inked | 0.37 (0.47 with feedback) | `six-face-room.js` |
+| 95 | Painted Sky Chrome | Chrome mirroring a slowly precessing gouache sky, with a stepped-halo sun at the light | 0.36 (0.46 with feedback) | `sky-chrome.js` |
+| 96 | Thunderhead | Wet storm-glazed ceramic under churning clouds, lit in hard cel bands by each lightning strike | 0.38 (0.56 with feedback) | `thunderhead.js` |
+| 97 | Urushi Landscape | Vermilion lacquer mirroring a slowly panning ink-wash mountain scroll, a vermilion sun and gold flecks | 0.44 (0.59 with feedback) | `urushi-landscape.js` |
 
 ### Heightened materials
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 94 | Board-Formed Concrete | Cast concrete printed with plank grain, ragged seam fins, gaping bug holes and chamfered form-tie cones | 1.13 | `board-concrete.js` |
-| 95 | Brushed Aluminium | Brushed aluminium plate: a highlight smeared across the grain, fly-cut arcs from the mill, and deep dents that bend the reflections | 0.83 | `brushed-aluminium.js` |
-| 96 | Cinder Block | Concrete masonry units in running bond: pitted porous faces, chunky speckle and deep raked joints | 1.15 | `cinder-block.js` |
-| 97 | Cracked Asphalt | Weathered road: pale stone aggregate standing proud of the tar, oily sheen, and heaved alligator-crack plates with black voids | 1.66 | `cracked-asphalt.js` |
-| 98 | Cracked Clay | A dried-out mud flat: thick clay plates with curled-up rims, split by fissures that go down into the dark | 1.18 | `cracked-clay.js` |
-| 99 | Crown Glass | Old hand-blown window glass: wavy, streaked with ream lines, full of tiny seeds at every depth, faintly lilac | 0.77 | `crown-glass.js` |
-| 100 | Drywall and Tape | Painted drywall: feathered mud humps over taped seams, dimpled and popped screws, and a stippled orange-peel skin | 1.02 | `drywall-tape.js` |
-| 101 | Float Glass | Thick clean float glass: a crisp inverted world inside, green deepening where the path runs long at the edges, sharp window reflections | 0.32 | `float-glass.js` |
-| 102 | Frosted Glass | Sandblasted glass with interlocking rings and medallions cut deep and polished clear, the world sharp only inside the cuts | 0.59 | `frosted-glass.js` |
-| 103 | Garden Loam | Freshly turned potting soil: dark damp crumbs heaped into clods, white perlite, bark bits and pale root hairs | 1.04 | `garden-loam.js` |
-| 104 | Glass Block | A wall of pressed glass blocks: rounded faces sunk between deep mortar joints, fluted backs bending the world into stripes | 0.54 | `glass-block.js` |
-| 105 | Glazed Tile | Cushion-edged ceramic tiles in a deep glossy glaze: pooled dark in the dips, breaking pale over the edges, crazed under the surface, set in deep grout | 1.07 | `glazed-tile.js` |
-| 106 | Hay Bale | Packed golden straw: glossy hollow stalks lying over each other, shaded straw in the gaps, cut ends on the bale face and baling twine biting in | 1.15 | `hay-bale.js` |
-| 107 | Laminate Plank | Printed wood-grain laminate in a staggered layout: razor V-groove bevels, embossed-in-register grain and a satin wear layer | 0.97 | `laminate-plank.js` |
-| 108 | OSB Board | Oriented strand board: wood flakes pressed at every angle in amber resin, with gaps deep enough to catch a fingernail | 0.88 | `osb-board.js` |
-| 109 | Quartersawn Oak | Oiled oak boards sawn from one solid log: long straight grain, pale ray-fleck ribbons across it and pores you could lose a pin in | 1.33 | `quartersawn-oak.js` |
-| 110 | Red Brick | Running-bond fired brick with canyon-deep mortar joints, chipped arrises and kiln-varied colour | 1.23 | `red-brick.js` |
-| 111 | River Gravel | Water-rounded pebbles bedded in sand: slate, quartz, rust and basalt, with wet patches that go dark and glassy | 1.16 | `river-gravel.js` |
-| 112 | Rusted Corrugated | Corrugated steel sheet with deep ribs, old teal paint flaking off in curled patches, and rust blooming and running beneath | 0.92 | `rusted-corrugated.js` |
-| 113 | Troweled Stucco | Sand-float stucco laid in overlapping trowel swirls: stepped plates, ridged lips and a gritty grain | 1.31 | `stucco-trowel.js` |
-| 114 | Terracotta Roof Tiles | Curved barrel tiles lapped in rows: round caps over deep pans, black shadowed lips, lichen and lime bloom | 0.98 | `terracotta-roof.js` |
-| 115 | Veined Marble | Polished Carrara: soft grey veins branching at every scale, crisp at the top and clouding away in layers deep under a glassy polish | 0.84 | `veined-marble.js` |
-| 116 | Walnut End Grain | A butcher block of walnut sticks stood on end: ring arcs, drilled-deep pores, drying checks and sunk glue lines | 1.13 | `walnut-endgrain.js` |
-| 117 | Weathered Barnwood | Silver-grey boards after fifty winters: the soft wood has worn away and the hard rings stand up like corduroy | 1.18 | `weathered-barnwood.js` |
+| 98 | Board-Formed Concrete | Cast concrete printed with plank grain, ragged seam fins, gaping bug holes and chamfered form-tie cones | 1.13 | `board-concrete.js` |
+| 99 | Brushed Aluminium | Brushed aluminium plate: a highlight smeared across the grain, fly-cut arcs from the mill, and deep dents that bend the reflections | 0.83 | `brushed-aluminium.js` |
+| 100 | Cinder Block | Concrete masonry units in running bond: pitted porous faces, chunky speckle and deep raked joints | 1.15 | `cinder-block.js` |
+| 101 | Cracked Asphalt | Weathered road: pale stone aggregate standing proud of the tar, oily sheen, and heaved alligator-crack plates with black voids | 1.66 | `cracked-asphalt.js` |
+| 102 | Cracked Clay | A dried-out mud flat: thick clay plates with curled-up rims, split by fissures that go down into the dark | 1.18 | `cracked-clay.js` |
+| 103 | Crown Glass | Old hand-blown window glass: wavy, streaked with ream lines, full of tiny seeds at every depth, faintly lilac | 0.77 | `crown-glass.js` |
+| 104 | Drywall and Tape | Painted drywall: feathered mud humps over taped seams, dimpled and popped screws, and a stippled orange-peel skin | 1.02 | `drywall-tape.js` |
+| 105 | Float Glass | Thick clean float glass: a crisp inverted world inside, green deepening where the path runs long at the edges, sharp window reflections | 0.32 | `float-glass.js` |
+| 106 | Frosted Glass | Sandblasted glass with interlocking rings and medallions cut deep and polished clear, the world sharp only inside the cuts | 0.59 | `frosted-glass.js` |
+| 107 | Garden Loam | Freshly turned potting soil: dark damp crumbs heaped into clods, white perlite, bark bits and pale root hairs | 1.04 | `garden-loam.js` |
+| 108 | Glass Block | A wall of pressed glass blocks: rounded faces sunk between deep mortar joints, fluted backs bending the world into stripes | 0.54 | `glass-block.js` |
+| 109 | Glazed Tile | Cushion-edged ceramic tiles in a deep glossy glaze: pooled dark in the dips, breaking pale over the edges, crazed under the surface, set in deep grout | 1.07 | `glazed-tile.js` |
+| 110 | Hay Bale | Packed golden straw: glossy hollow stalks lying over each other, shaded straw in the gaps, cut ends on the bale face and baling twine biting in | 1.15 | `hay-bale.js` |
+| 111 | Laminate Plank | Printed wood-grain laminate in a staggered layout: razor V-groove bevels, embossed-in-register grain and a satin wear layer | 0.97 | `laminate-plank.js` |
+| 112 | OSB Board | Oriented strand board: wood flakes pressed at every angle in amber resin, with gaps deep enough to catch a fingernail | 0.88 | `osb-board.js` |
+| 113 | Quartersawn Oak | Oiled oak boards sawn from one solid log: long straight grain, pale ray-fleck ribbons across it and pores you could lose a pin in | 1.33 | `quartersawn-oak.js` |
+| 114 | Red Brick | Running-bond fired brick with canyon-deep mortar joints, chipped arrises and kiln-varied colour | 1.23 | `red-brick.js` |
+| 115 | River Gravel | Water-rounded pebbles bedded in sand: slate, quartz, rust and basalt, with wet patches that go dark and glassy | 1.16 | `river-gravel.js` |
+| 116 | Rusted Corrugated | Corrugated steel sheet with deep ribs, old teal paint flaking off in curled patches, and rust blooming and running beneath | 0.92 | `rusted-corrugated.js` |
+| 117 | Troweled Stucco | Sand-float stucco laid in overlapping trowel swirls: stepped plates, ridged lips and a gritty grain | 1.31 | `stucco-trowel.js` |
+| 118 | Terracotta Roof Tiles | Curved barrel tiles lapped in rows: round caps over deep pans, black shadowed lips, lichen and lime bloom | 0.98 | `terracotta-roof.js` |
+| 119 | Veined Marble | Polished Carrara: soft grey veins branching at every scale, crisp at the top and clouding away in layers deep under a glassy polish | 0.84 | `veined-marble.js` |
+| 120 | Walnut End Grain | A butcher block of walnut sticks stood on end: ring arcs, drilled-deep pores, drying checks and sunk glue lines | 1.13 | `walnut-endgrain.js` |
+| 121 | Weathered Barnwood | Silver-grey boards after fifty winters: the soft wood has worn away and the hard rings stand up like corduroy | 1.18 | `weathered-barnwood.js` |
 
 ### Cloud surfaces
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 118 | Cumulus Billow | Fair-weather cumulus: a few big heaps carrying smaller billows, sunlit tops melting into grey-blue bases, frayed edges and a silver lining against the light | 0.92 | `cumulus-billow.js` |
-| 119 | Iridescent Pileus | A lenticular cap cloud: smooth stacked sheets like a pile of plates, with pastel pink and green iridescence blooming near the light | 0.47 | `iridescent-pileus.js` |
-| 120 | Mackerel Sky | Altocumulus like fish scales: small soft puffs in uneven rows with blue showing between, frayed at the edges and thin enough to glow | 1.10 | `mackerel-sky.js` |
-| 121 | Mammatus Pouch | Mammatus at sunset: soft sagging pouches of every size running into each other, orange where the low sun rakes them, violet in the folds | 1.03 | `mammatus-pouch.js` |
-| 122 | Cirrus Fallstreak | High cirrus, mares' tails: thin icy streaks with a dense head and a hooked tail falling away, silky white fibres on deep blue | 0.68 | `cirrus-fallstreak.js` |
-| 123 | Kelvin-Helmholtz | Breaking-wave clouds: a row of crests curling over along each shear line, sunlit on the lip and shadowed inside the curl | 0.56 | `kelvin-helmholtz.js` |
-| 124 | Noctilucent Veil | Night-shining clouds: broad feathered ripples of electric blue and silver, glowing softly with the twilight showing through between them, as if lit from below the horizon | 0.69 | `noctilucent-veil.js` |
-| 125 | Sunset Underlit | A cloud deck after sunset: rolls of stratocumulus with fiery orange-pink bellies, grey-violet tops and bright sky burning through the gaps | 0.74 | `sunset-underlit.js` |
+| 122 | Cumulus Billow | Fair-weather cumulus: a few big heaps carrying smaller billows, sunlit tops melting into grey-blue bases, frayed edges and a silver lining against the light | 0.92 | `cumulus-billow.js` |
+| 123 | Iridescent Pileus | A lenticular cap cloud: smooth stacked sheets like a pile of plates, with pastel pink and green iridescence blooming near the light | 0.47 | `iridescent-pileus.js` |
+| 124 | Mackerel Sky | Altocumulus like fish scales: small soft puffs in uneven rows with blue showing between, frayed at the edges and thin enough to glow | 1.10 | `mackerel-sky.js` |
+| 125 | Mammatus Pouch | Mammatus at sunset: soft sagging pouches of every size running into each other, orange where the low sun rakes them, violet in the folds | 1.03 | `mammatus-pouch.js` |
+| 126 | Cirrus Fallstreak | High cirrus, mares' tails: thin icy streaks with a dense head and a hooked tail falling away, silky white fibres on deep blue | 0.68 | `cirrus-fallstreak.js` |
+| 127 | Kelvin-Helmholtz | Breaking-wave clouds: a row of crests curling over along each shear line, sunlit on the lip and shadowed inside the curl | 0.56 | `kelvin-helmholtz.js` |
+| 128 | Noctilucent Veil | Night-shining clouds: broad feathered ripples of electric blue and silver, glowing softly with the twilight showing through between them, as if lit from below the horizon | 0.69 | `noctilucent-veil.js` |
+| 129 | Sunset Underlit | A cloud deck after sunset: rolls of stratocumulus with fiery orange-pink bellies, grey-violet tops and bright sky burning through the gaps | 0.74 | `sunset-underlit.js` |
 
 ### Smoke
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 126 | Campfire Smoke | Woodsmoke rising off a fire: matte grey-brown billows lit warm from the embers below, cooling to blue-grey as they climb, over dark ground with low smoke drifting across it | 0.87 | `campfire-smoke.js` |
-| 127 | Dry Ice Fog | Dry-ice fog: heavy white vapour pooling on the floor and pouring down off everything it touches, thick and low, with cold blue shadows | 0.74 | `dry-ice-fog.js` |
-| 128 | Incense Wisps | Incense smoke: a few thin blue-grey ribbons on dark air, rising smooth near the bottom, curling and fading higher up, brightest where the light comes through them | 0.64 | `incense-wisps.js` |
-| 129 | Smoke Flare | A coloured smoke grenade: dense matte billows rolling upward, thinning to nothing at their edges so the dark air shows between them | 0.83 | `smoke-flare.js` |
+| 130 | Campfire Smoke | Woodsmoke rising off a fire: matte grey-brown billows lit warm from the embers below, cooling to blue-grey as they climb, over dark ground with low smoke drifting across it | 0.87 | `campfire-smoke.js` |
+| 131 | Dry Ice Fog | Dry-ice fog: heavy white vapour pooling on the floor and pouring down off everything it touches, thick and low, with cold blue shadows | 0.74 | `dry-ice-fog.js` |
+| 132 | Incense Wisps | Incense smoke: a few thin blue-grey ribbons on dark air, rising smooth near the bottom, curling and fading higher up, brightest where the light comes through them | 0.64 | `incense-wisps.js` |
+| 133 | Smoke Flare | A coloured smoke grenade: dense matte billows rolling upward, thinning to nothing at their edges so the dark air shows between them | 0.83 | `smoke-flare.js` |
 
 ### Fire
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 130 | Burning Front | A sheet of paper burning: a glowing orange rim eats inward, the paper browns ahead of it, and behind it lie sunken black char and curling grey ash that flakes off the next sheet. It loops | 0.74 | `burning-front.js` |
-| 131 | Ember Bed | Glowing charcoal: black crusted lumps under a grey ash skin, with cracks between them that breathe from deep red to yellow and shimmer with heat | 0.94 | `ember-bed.js` |
-| 132 | Gas Burner | Rows of small blue gas flames standing on steel burner bars, several ranks deep: bright cyan inner cones, violet-blue mantles and faint orange tips that flicker | 0.35 | `gas-burner.js` |
-| 133 | Licking Flames | Tongues of flame crawl up and over a charred form, three sheets deep: white-yellow cores, orange bodies, tips that tear loose and soot-red edges | 0.51 | `licking-flames.js` |
+| 134 | Burning Front | A sheet of paper burning: a glowing orange rim eats inward, the paper browns ahead of it, and behind it lie sunken black char and curling grey ash that flakes off the next sheet. It loops | 0.74 | `burning-front.js` |
+| 135 | Ember Bed | Glowing charcoal: black crusted lumps under a grey ash skin, with cracks between them that breathe from deep red to yellow and shimmer with heat | 0.94 | `ember-bed.js` |
+| 136 | Gas Burner | Rows of small blue gas flames standing on steel burner bars, several ranks deep: bright cyan inner cones, violet-blue mantles and faint orange tips that flicker | 0.35 | `gas-burner.js` |
+| 137 | Licking Flames | Tongues of flame crawl up and over a charred form, three sheets deep: white-yellow cores, orange bodies, tips that tear loose and soot-red edges | 0.51 | `licking-flames.js` |
 
 ### Fireworks
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 134 | Crossette & Strobe | Comet stars that fly out and split into four-armed crosses in mid-air, between shells of white strobe stars that hang in the dark and blink on and off | 1.07 | `crossette-strobe.js` |
-| 135 | Peony & Chrysanthemum | Dark glass holding a patch of night sky: one or two big shells at a time climb, burst into round peonies of coloured stars or streaking chrysanthemums, change colour as they burn, droop and fade | 0.72 | `peony-chrysanthemum.js` |
-| 136 | Ring & Palm | Ring shells open as flat hoops of stars tilted every which way, a second ring inside each, between palm shells: a thick golden comet trunk and a few heavy fronds arcing over | 1.06 | `ring-palm.js` |
-| 137 | Willow & Brocade | Slow golden shells whose stars arc over and hang in long glittering trails like willow branches, cooling to ember, with white-gold brocade crackle twinkling among them | 1.01 | `willow-brocade.js` |
+| 138 | Crossette & Strobe | Comet stars that fly out and split into four-armed crosses in mid-air, between shells of white strobe stars that hang in the dark and blink on and off | 1.07 | `crossette-strobe.js` |
+| 139 | Peony & Chrysanthemum | Dark glass holding a patch of night sky: one or two big shells at a time climb, burst into round peonies of coloured stars or streaking chrysanthemums, change colour as they burn, droop and fade | 0.72 | `peony-chrysanthemum.js` |
+| 140 | Ring & Palm | Ring shells open as flat hoops of stars tilted every which way, a second ring inside each, between palm shells: a thick golden comet trunk and a few heavy fronds arcing over | 1.06 | `ring-palm.js` |
+| 141 | Willow & Brocade | Slow golden shells whose stars arc over and hang in long glittering trails like willow branches, cooling to ember, with white-gold brocade crackle twinkling among them | 1.01 | `willow-brocade.js` |
 
 ### Pyrotechnics
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 138 | Catherine Wheel | A big pinwheel in each object, spinning on their jets and throwing spiral arms of sparks off their rims that cool from white to colour to ember | 0.41 | `catherine-wheel.js` |
-| 139 | Fountain Gerb | A tall gerb in each object: dense silver sparks driven straight up from a white-hot throat, slowing, arcing over and raining back down under gravity | 0.92 | `fountain-gerb.js` |
-| 140 | Sparkler | One big sparkler burning down its wire inside each object: white-gold sparks shoot straight out, then fork into branches and twigs and wink out, over a glowing ember wire and warm smoke | 0.90 | `sparkler.js` |
-| 141 | Thermite Flare | A magnesium-white core too bright to look at in each object, wrapped in rolling red flare smoke, spitting slag that arcs away and dripping heavy molten beads that cool from yellow to orange to red | 0.93 | `thermite-flare.js` |
+| 142 | Catherine Wheel | A big pinwheel in each object, spinning on their jets and throwing spiral arms of sparks off their rims that cool from white to colour to ember | 0.41 | `catherine-wheel.js` |
+| 143 | Fountain Gerb | A tall gerb in each object: dense silver sparks driven straight up from a white-hot throat, slowing, arcing over and raining back down under gravity | 0.92 | `fountain-gerb.js` |
+| 144 | Sparkler | One big sparkler burning down its wire inside each object: white-gold sparks shoot straight out, then fork into branches and twigs and wink out, over a glowing ember wire and warm smoke | 0.90 | `sparkler.js` |
+| 145 | Thermite Flare | A magnesium-white core too bright to look at in each object, wrapped in rolling red flare smoke, spitting slag that arcs away and dripping heavy molten beads that cool from yellow to orange to red | 0.93 | `thermite-flare.js` |
 
 ### Dye in water
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 142 | Dye Tendrils | Magenta, cyan and yellow food colouring sinking through clear water as tall translucent clouds, each twisting its own way at its own depth, streaked finely down their length and mixing to blue, green and red where they cross | 0.70 | `dye-tendrils.js` |
-| 143 | Ink Bloom | A few big clouds of blue-black ink billowing slowly through clear water at four depths: dense dark cores, smoky edges, and fine tendrils curling off them | 0.70 | `ink-bloom.js` |
-| 144 | Milk Burst | Food colouring on milk, touched with soap: each wandering soap point clears a white disc and drives the colour outward into rings of thin, feathery, veined streaks; the rest stays milk-white with a few floating ribbons | 1.05 | `milk-burst.js` |
-| 145 | Stratified Dye | Still water holding dye in flat sheets at six depths: pale straw near the surface, rose in the middle, deep violet-blue at the bottom, sliding past each other and wobbling with the ripples | 0.45 | `stratified-dye.js` |
+| 146 | Dye Tendrils | Magenta, cyan and yellow food colouring sinking through clear water as tall translucent clouds, each twisting its own way at its own depth, streaked finely down their length and mixing to blue, green and red where they cross | 0.70 | `dye-tendrils.js` |
+| 147 | Ink Bloom | A few big clouds of blue-black ink billowing slowly through clear water at four depths: dense dark cores, smoky edges, and fine tendrils curling off them | 0.70 | `ink-bloom.js` |
+| 148 | Milk Burst | Food colouring on milk, touched with soap: each wandering soap point clears a white disc and drives the colour outward into rings of thin, feathery, veined streaks; the rest stays milk-white with a few floating ribbons | 1.05 | `milk-burst.js` |
+| 149 | Stratified Dye | Still water holding dye in flat sheets at six depths: pale straw near the surface, rose in the middle, deep violet-blue at the bottom, sliding past each other and wobbling with the ripples | 0.45 | `stratified-dye.js` |
 
 ### Impossible optics
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 146 | Dark Lamp | The lamp shines darkness: glowing ivory forms are burnt indigo where it strikes them, the highlight is a black glint, and their shaded sides are the brightest | 0.27 | `dark-lamp.js` |
-| 147 | Light Recall | The lamp is calling its light home: shells of light close in on it from all around, glowing before they arrive and striking surfaces from behind | 0.24 | `light-recall.js` |
-| 148 | Phantom Colonnade | Mirrors that reflect a ring of stone columns, a lintel and a hanging gold orb that are not in the scene, and the floor wears their shadows | 0.43 | `phantom-colonnade.js` |
-| 149 | Shade Caustics | Solid stone that somehow focuses light: gold caustic nets appear only on the side the lamp cannot reach, and crawl uphill away from it | 0.45 | `shade-caustics.js` |
-| 150 | Slow Glass | Glass that light takes months to cross: the rim shows the valley as it is today, and each ring inward shows it a season earlier | 0.25 (0.36 with feedback) | `slow-glass.js` |
-| 151 | Stepped Refraction | Smooth glass that may only bend light in whole steps: the bend restarts at every step, so each ring of the form replays the skyline behind it | 0.39 (0.46 with feedback) | `stepped-refraction.js` |
-| 152 | Umbra Mirror | Only the shadows reflect: lit, it is matte white paper; past the terminator it is a perfect mirror of a striped big top, with a black sun opposite the lamp | 0.25 (0.32 with feedback) | `umbra-mirror.js` |
-| 153 | Viewer Lens | A lens with no shape: each object bends a star chart around the line from your eye to its centre, with a perfect ring and a black core that ignore its surface | 0.38 | `viewer-lens.js` |
+| 150 | Dark Lamp | The lamp shines darkness: glowing ivory forms are burnt indigo where it strikes them, the highlight is a black glint, and their shaded sides are the brightest | 0.27 | `dark-lamp.js` |
+| 151 | Light Recall | The lamp is calling its light home: shells of light close in on it from all around, glowing before they arrive and striking surfaces from behind | 0.24 | `light-recall.js` |
+| 152 | Phantom Colonnade | Mirrors that reflect a ring of stone columns, a lintel and a hanging gold orb that are not in the scene, and the floor wears their shadows | 0.43 | `phantom-colonnade.js` |
+| 153 | Shade Caustics | Solid stone that somehow focuses light: gold caustic nets appear only on the side the lamp cannot reach, and crawl uphill away from it | 0.45 | `shade-caustics.js` |
+| 154 | Slow Glass | Glass that light takes months to cross: the rim shows the valley as it is today, and each ring inward shows it a season earlier | 0.25 (0.36 with feedback) | `slow-glass.js` |
+| 155 | Stepped Refraction | Smooth glass that may only bend light in whole steps: the bend restarts at every step, so each ring of the form replays the skyline behind it | 0.39 (0.46 with feedback) | `stepped-refraction.js` |
+| 156 | Umbra Mirror | Only the shadows reflect: lit, it is matte white paper; past the terminator it is a perfect mirror of a striped big top, with a black sun opposite the lamp | 0.25 (0.32 with feedback) | `umbra-mirror.js` |
+| 157 | Viewer Lens | A lens with no shape: each object bends a star chart around the line from your eye to its centre, with a perfect ring and a black core that ignore its surface | 0.38 | `viewer-lens.js` |
 
 ### Cinematic lighting
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 154 | Candlelit Interior | A room lit only by candles: four flickering flames, steep amber falloff, soft shadows that sink into brown-black | 0.43 | `candlelit-interior.js` |
-| 155 | Golden Hour | Magic-hour exterior: a low amber sun raking across the set, blue sky in every shadow, long shadow bands on the ground, haze and flare toward the light | 0.46 | `golden-hour.js` |
-| 156 | Moonlit Blue | Day-for-night exterior: a hard blue moon key, silver edges, crushed shadows, and one warm window spilling across the ground | 0.34 | `moonlit-blue.js` |
-| 157 | Neon Rain Night | Wet night street: magenta and cyan neon from either side, long reflections in the puddles, sodium orange glowing far off | 0.45 | `neon-rain-night.js` |
-| 158 | Noir Blinds | Black-and-white film noir: a hard key through venetian blinds lays bars across everything, with deep blacks and smoke in the beams | 0.45 | `noir-blinds.js` |
-| 159 | Overcast Softbox | Scandinavian-drama daylight: one huge soft source overhead, gentle wrap, dark contact with the ground, colour held back | 0.34 | `overcast-softbox.js` |
-| 160 | Rembrandt Key | Studio portrait lighting: one big soft key high to the side, a small pool of light on the shadow side, falling off into a near-black backdrop | 0.34 | `rembrandt-key.js` |
-| 161 | Underwater Shafts | Shallow-water light: caustics rippling down from the surface, shafts of sun in the water, reds dying with distance into blue-green | 0.52 | `underwater-shafts.js` |
+| 158 | Candlelit Interior | A room lit only by candles: four flickering flames, steep amber falloff, soft shadows that sink into brown-black | 0.43 | `candlelit-interior.js` |
+| 159 | Golden Hour | Magic-hour exterior: a low amber sun raking across the set, blue sky in every shadow, long shadow bands on the ground, haze and flare toward the light | 0.46 | `golden-hour.js` |
+| 160 | Moonlit Blue | Day-for-night exterior: a hard blue moon key, silver edges, crushed shadows, and one warm window spilling across the ground | 0.34 | `moonlit-blue.js` |
+| 161 | Neon Rain Night | Wet night street: magenta and cyan neon from either side, long reflections in the puddles, sodium orange glowing far off | 0.45 | `neon-rain-night.js` |
+| 162 | Noir Blinds | Black-and-white film noir: a hard key through venetian blinds lays bars across everything, with deep blacks and smoke in the beams | 0.45 | `noir-blinds.js` |
+| 163 | Overcast Softbox | Scandinavian-drama daylight: one huge soft source overhead, gentle wrap, dark contact with the ground, colour held back | 0.34 | `overcast-softbox.js` |
+| 164 | Rembrandt Key | Studio portrait lighting: one big soft key high to the side, a small pool of light on the shadow side, falling off into a near-black backdrop | 0.34 | `rembrandt-key.js` |
+| 165 | Underwater Shafts | Shallow-water light: caustics rippling down from the surface, shafts of sun in the water, reds dying with distance into blue-green | 0.52 | `underwater-shafts.js` |
 
 ### Film & lens
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 162 | Anamorphic Flare | Metallic paint through a squeezed lens: long blue streaks through every highlight and across the light, tall oval bokeh out of focus, a teal and amber grade | 0.33 | `anamorphic-flare.js` |
-| 163 | Bleach Bypass | Chipped olive-drab steel on film that kept its silver: drained colour, hard contrast, coarse grain and a cold metallic sheen | 0.55 | `bleach-bypass.js` |
-| 164 | CineStill Halation | Night on tungsten film with no anti-halation layer: wet lacquer mirrors a street of practical lights, and every one of them wears a glowing red halo | 0.35 | `cinestill-halation.js` |
-| 165 | Aerochrome Infrared | False-colour infrared film: mossy stone where every green turns red, pink or magenta by its shade, shadows fall to deep blue and the foliage glows | 0.56 | `infrared-aerochrome.js` |
-| 166 | Kodachrome | A 1960s colour slide: enamel in cardinal red, teal, mustard and cream under a polarised sky, with dense blue-black shadows, creamy highlights, a soft slide-mount vignette and fine grain | 0.40 | `kodachrome.js` |
-| 167 | Super 8 Home Movie | Sunny toys on a reel from the attic: faded warm colour, fat grain, a frame that weaves and flickers, orange light leaks, scratches and soft focus | 0.46 | `super8-home.js` |
-| 168 | Three-Strip Technicolor | Soundstage lacquer shot on three black-and-white records and printed in cyan, magenta and yellow dye: lush primaries with a faint fringe where the records miss | 0.31 | `technicolor-3strip.js` |
-| 169 | Tilt-Shift Miniature | A tilted lens turns the scene into a tabletop model village: roads, hedges, roofs and trees are pin-sharp in one strip across the frame and melt to soft colour above and below it | 0.37 | `tilt-shift.js` |
+| 166 | Anamorphic Flare | Metallic paint through a squeezed lens: long blue streaks through every highlight and across the light, tall oval bokeh out of focus, a teal and amber grade | 0.33 | `anamorphic-flare.js` |
+| 167 | Bleach Bypass | Chipped olive-drab steel on film that kept its silver: drained colour, hard contrast, coarse grain and a cold metallic sheen | 0.55 | `bleach-bypass.js` |
+| 168 | CineStill Halation | Night on tungsten film with no anti-halation layer: wet lacquer mirrors a street of practical lights, and every one of them wears a glowing red halo | 0.35 | `cinestill-halation.js` |
+| 169 | Aerochrome Infrared | False-colour infrared film: mossy stone where every green turns red, pink or magenta by its shade, shadows fall to deep blue and the foliage glows | 0.56 | `infrared-aerochrome.js` |
+| 170 | Kodachrome | A 1960s colour slide: enamel in cardinal red, teal, mustard and cream under a polarised sky, with dense blue-black shadows, creamy highlights, a soft slide-mount vignette and fine grain | 0.40 | `kodachrome.js` |
+| 171 | Super 8 Home Movie | Sunny toys on a reel from the attic: faded warm colour, fat grain, a frame that weaves and flickers, orange light leaks, scratches and soft focus | 0.46 | `super8-home.js` |
+| 172 | Three-Strip Technicolor | Soundstage lacquer shot on three black-and-white records and printed in cyan, magenta and yellow dye: lush primaries with a faint fringe where the records miss | 0.31 | `technicolor-3strip.js` |
+| 173 | Tilt-Shift Miniature | A tilted lens turns the scene into a tabletop model village: roads, hedges, roofs and trees are pin-sharp in one strip across the frame and melt to soft colour above and below it | 0.37 | `tilt-shift.js` |
 
 ### Cel animation
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 170 | Airbrush & Shadow Cels | Feature-film effects passes: two hard shadow cels shot at part exposure so they darken twice where they cross, a painted highlight shape, and a spattered airbrush glow burnt in along the rims | 0.35 | `airbrush-shadow-cel.js` |
-| 171 | Cel Flare | Flat ink-and-paint under a sheet of acetate that catches the rostrum lamps: a glare band, Newton rings where the cel is pressed flat, and dust and scratches lit up inside the sheen | 0.45 | `cel-flare.js` |
-| 172 | Multiplane Glass | A rostrum scene on stacked glass: each form is three clean painted shapes (light, body, shade) on separate panes, every pane dropping a soft offset shadow on the one below, with painted haze behind | 0.41 | `multiplane-glass.js` |
-| 173 | Painted-Back Cel | Gouache brushed onto the underside of a cel: flat fills with brush ridges and thin patches the background glows through, paint that stops short of the ink line, and glossy plastic on top | 0.61 | `painted-back-cel.js` |
-| 174 | Xerox Line | The animator's pencil photocopied straight onto the cel: scratchy thick-and-thin toner lines with dropouts, a rough second contour and hatching that boil on twos, and flat paint that misses the line | 0.50 | `xerox-line.js` |
+| 174 | Airbrush & Shadow Cels | Feature-film effects passes: two hard shadow cels shot at part exposure so they darken twice where they cross, a painted highlight shape, and a spattered airbrush glow burnt in along the rims | 0.35 | `airbrush-shadow-cel.js` |
+| 175 | Cel Flare | Flat ink-and-paint under a sheet of acetate that catches the rostrum lamps: a glare band, Newton rings where the cel is pressed flat, and dust and scratches lit up inside the sheen | 0.45 | `cel-flare.js` |
+| 176 | Multiplane Glass | A rostrum scene on stacked glass: each form is three clean painted shapes (light, body, shade) on separate panes, every pane dropping a soft offset shadow on the one below, with painted haze behind | 0.41 | `multiplane-glass.js` |
+| 177 | Painted-Back Cel | Gouache brushed onto the underside of a cel: flat fills with brush ridges and thin patches the background glows through, paint that stops short of the ink line, and glossy plastic on top | 0.61 | `painted-back-cel.js` |
+| 178 | Xerox Line | The animator's pencil photocopied straight onto the cel: scratchy thick-and-thin toner lines with dropouts, a rough second contour and hatching that boil on twos, and flat paint that misses the line | 0.50 | `xerox-line.js` |
 
 ### Stop motion
 
 | # | Shader | Look | ms | File |
 |---|---|---|---|---|
-| 175 | Boiling Fur | Puppet fur whose nap jumps wherever the animator touched it, so the coat crawls | 0.49 | `boiling-fur.js` |
-| 176 | Cutout Paper | Layered cut and torn paper pieces that get nudged a little between frames | 1.40 | `cutout-paper.js` |
-| 177 | Foam Latex Wear | Painted foam latex puppet skin, rubbed back to bare foam where it gets handled | 0.76 | `foam-latex-wear.js` |
-| 178 | Replacement Seam | Replacement-face puppet: printed parts meet at split lines and swap for mismatched copies | 0.43 | `replacement-seam.js` |
-| 179 | Thumbprint Clay | Plasticine re-sculpted every frame: thumbprints, tool smears and lint that hop on twos | 0.86 | `thumbprint-clay.js` |
+| 179 | Boiling Fur | Puppet fur whose nap jumps wherever the animator touched it, so the coat crawls | 0.49 | `boiling-fur.js` |
+| 180 | Cutout Paper | Layered cut and torn paper pieces that get nudged a little between frames | 1.40 | `cutout-paper.js` |
+| 181 | Foam Latex Wear | Painted foam latex puppet skin, rubbed back to bare foam where it gets handled | 0.76 | `foam-latex-wear.js` |
+| 182 | Replacement Seam | Replacement-face puppet: printed parts meet at split lines and swap for mismatched copies | 0.43 | `replacement-seam.js` |
+| 183 | Thumbprint Clay | Plasticine re-sculpted every frame: thumbprints, tool smears and lint that hop on twos | 0.86 | `thumbprint-clay.js` |
 
 ## Too slow, set aside
 

@@ -1,10 +1,10 @@
 import { NPR_HEAD, NOISE } from './common.js';
 
 export default {
-  id: 'retro-beads',
-  name: 'Retro Beads',
+  id: 'hivis-chevrons',
+  name: 'Hi-Vis Chevrons',
   family: 'Light & optics',
-  tagline: 'Hi-vis safety tape: fluorescent body, silver chevrons and glass beads that blaze only when the light sits near your eye',
+  tagline: 'Hi-vis safety tape: fluorescent body with bold silver chevron bands',
   concepts: ['retroreflection (V.L lobe, not N.H)', 'glass-bead lattice with per-bead lobes', 'entrance-angle falloff', 'fluorescent flat body', 'object-space chevron tape', 'hull outline'],
   perf: 'Light: two hashes and one value-noise per pixel.',
   background: '#15181c',

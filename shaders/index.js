@@ -43,7 +43,6 @@ import neonTube from './neon-tube.js';
 import prismDispersion from './prism-dispersion.js';
 import purkinjeMoon from './purkinje-moon.js';
 import rainbowMist from './rainbow-mist.js';
-import retroBeads from './retro-beads.js';
 import skyScatter from './sky-scatter.js';
 import starSapphire from './star-sapphire.js';
 import tenebrism from './tenebrism.js';
@@ -56,6 +55,11 @@ import photoelastic from './photoelastic.js';
 import crepuscularDust from './crepuscular-dust.js';
 import moireSilk from './moire-silk.js';
 import schlierenPlume from './schlieren-plume.js';
+import beadSheeting from './bead-sheeting.js';
+import heiligenscheinDew from './heiligenschein-dew.js';
+import hivisChevrons from './hivis-chevrons.js';
+import prismReflector from './prism-reflector.js';
+import prismaticSheeting from './prismatic-sheeting.js';
 // Materials & craft
 import stainedGlass from './stained-glass.js';
 import blueWillow from './blue-willow.js';
@@ -240,7 +244,6 @@ export const SHADERS = [
   prismDispersion,
   purkinjeMoon,
   rainbowMist,
-  retroBeads,
   skyScatter,
   starSapphire,
   tenebrism,
@@ -253,6 +256,11 @@ export const SHADERS = [
   crepuscularDust,
   moireSilk,
   schlierenPlume,
+  beadSheeting,
+  heiligenscheinDew,
+  hivisChevrons,
+  prismReflector,
+  prismaticSheeting,
   stainedGlass,
   blueWillow,
   cloisonne,
