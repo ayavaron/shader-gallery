@@ -120,7 +120,10 @@ vec3 ALB(vec2 p, float h) {
 vec3 SPEC(vec2 p, float h) {
   vec3 s1 = stoneAt(p, 4.0, uAgg * 0.45, 4.4);
   float stone = s1.x;
-  return mix(vec3(0.55 * uSheen, 48.0, 0.30 * uSheen), vec3(0.14, 22.0, 0.04), stone) * smoothstep(0.12, 0.35, h);
+  // mask the strength, never the exponent: pow(0.0, 0.0) is undefined (NaN on many GPUs) in the cracks
+  vec3 s = mix(vec3(0.55 * uSheen, 48.0, 0.30 * uSheen), vec3(0.14, 22.0, 0.04), stone);
+  float m = smoothstep(0.12, 0.35, h);
+  return vec3(s.x * m, s.y, s.z * m);
 }
 // ---- relief engine: per-axis parallax march, bent normal, cavity AO, self-shadow ----
 struct Rel { vec3 alb; vec3 sp; vec3 n; float sh; float ao; };

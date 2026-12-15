@@ -105,7 +105,8 @@ vec3 ALB(vec2 p, float h) {
 vec3 SPEC(vec2 p, float h) {
   PK k = plank(p);
   float face = smoothstep(0.02, 0.05, k.d);
-  return vec3(0.42 * uGloss, 60.0, 0.16 * uGloss) * face;
+  // mask the strength, never the exponent: pow(0.0, 0.0) is undefined (NaN on many GPUs) in the grooves
+  return vec3(0.42 * uGloss * face, 60.0, 0.16 * uGloss * face);
 }
 // ---- relief engine: per-axis parallax march, bent normal, cavity AO, self-shadow ----
 struct Rel { vec3 alb; vec3 sp; vec3 n; float sh; float ao; };
