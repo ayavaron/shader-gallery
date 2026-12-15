@@ -1,6 +1,6 @@
 # Shader Gallery: non-realistic
 
-A three.js page for making, comparing and collecting shaders (223 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks, analog animation and the materials of Shenandoah National Park. Each shader
+A three.js page for making, comparing and collecting shaders (251 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks, analog animation, the materials of Shenandoah National Park, the glitches of early AI image generators and impossible couture fabrics. Each shader
 mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
 later three.js project.
 
@@ -222,7 +222,7 @@ Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-s
 
 ## Catalogue
 
-223 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+251 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
 check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
 quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
 Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
@@ -569,6 +569,49 @@ Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it
 | 221 | Old Orchard Apple Bark | An apple tree left from the Skyland orchards: gnarled grey-brown bark lifting in small scaly plates over orange underbark, patched with lichen and ringed by old pruning wounds | 1.00 | `orchard-apple-bark.js` |
 | 222 | Routed Park Sign | A trailhead signpost: a dark brown stained board with a few lines of big routed letters painted cream-yellow, plain varnished wood around them, greying at the edges | 0.59 | `routed-park-sign.js` |
 | 223 | AT Concrete Post | An Appalachian Trail marker post: weathered grey concrete with its aggregate showing, chipped and streaked, wearing a stamped aluminium band | 0.98 | `trail-concrete-post.js` |
+
+### Early diffusion
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 224 | Denoise Boil | A picture caught mid-diffusion: colour static, a blocky guess at a horizon and shadows that are almost faces, sharpening step by step and never quite done | 0.50 | `sd-denoise-boil.js` |
+| 225 | Extra Eyes | Blotchy painted fur where far too many eyes open, blink out of sync and look around | 0.58 | `sd-extra-eyes.js` |
+| 226 | Gibberish Mural | A cobalt painted wall wrapped in bands of blocky lettering that never spells anything | 0.65 | `sd-gibberish-mural.js` |
+| 227 | Unexplained Cumulus | Cauliflower cloud billows rolling upward for no reason, with a thin cross or two stuck in them | 0.71 | `sd-mushroom-cumulus.js` |
+| 228 | Too Many Fingers | A cobalt sky of cumulus that turn out to be fans of fingers: knuckled billows, nails catching the sun, a few pointing the wrong way | 0.25 (0.32 with feedback) | `sd-too-many-fingers.js` |
+| 229 | Torn Poster Twins | Flat red field, torn white paper, brush-ink contours and sleepy inked eyes that come in twos | 0.85 | `sd-torn-poster.js` |
+| 230 | Upscaled 4× | A 512 px render blown up: blocky colour underneath, razor edges with ringing halos, invented detail on top | 0.46 | `sd-upscaled-4x.js` |
+
+### Early Midjourney
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 231 | Bleeding Ink Line | Every drawn line bleeds: ink wicks out of the contours in capillary fingers, the lines are drawn twice and slip, pool into blots where they meet, split into teal and violet at the bleed front and sit in a damp halo on clean paper | 0.61 | `mj-ink-bleed.js` |
+| 232 | Melting Filigree | Gold ornament that looks intricate and means nothing: nested scrolls up top, sagging, smearing and running into pink watercolour toward the bottom | 0.44 | `mj-melting-filigree.js` |
+| 233 | Trending Detail | Too much detail in the wrong places: gilt filigree at three scales, greeble plates, cables, chains and bezel-set gems piled on everything, some gems blinking into eyes and back, crisp in one patch and smeared to mush in the next, in lurid teal and orange with blown sparkle and colour fringes | 0.59 | `mj-overdetailed.js` |
+| 234 | Paperback Monolith | A generated sci-fi paperback cover: speckled teal monoliths under an orange sky, each with one red eye that watches you, moss at their feet and heavy print grain | 0.63 | `mj-paperback-monolith.js` |
+| 235 | Pom-Pom Bloom | Dark ornamented cloth crowded with fuzzy puffs of coral, peach, magenta, acid green, lilac and orange: some crisp and fibrous, some a smeared blur for no reason, all of it upscaled from an over-compressed source with blocks, ringing and banding | 0.77 | `mj-pompom-bloom.js` |
+| 236 | Pulp Title | A worn paperback cover wrapped round each form: three flat printed tones, bands of chunky cream letters that are not letters and re-roll now and then, creases, scuffed edges and heavy grain | 0.59 | `mj-pulp-title.js` |
+| 237 | Epic Rim Haze | Overdone "epic" lighting: near-black teal forms with a blown orange rim that glows past the silhouette, god-ray shafts fanning from the light, thick haze swallowing the far side of the scene, all banded and blocky like an over-compressed upload | 0.46 | `mj-rim-haze.js` |
+
+### Couture fabrics
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 238 | Beetle Knit | Chunky cable knit where every stitch is a beetle-wing scale: twisting ropes of overlapping shells whose structural colour slides from green to violet with the angle | 0.26 | `beetle-knit.js` |
+| 239 | Breathing Puffer | Glossy ripstop quilting that breathes: baffles swell and sag in a slow wave under an oil-slick film, pinched by stitched seams | 0.34 | `breathing-puffer.js` |
+| 240 | Chrome Denim | Selvedge denim woven from chrome yarn: a slubby diagonal wale in two tones of steel, creased into rust-gold whisker fans and honeycombs, with copper seams | 0.38 | `chrome-denim.js` |
+| 241 | Droste Weave | A two-tone twill whose every thread is itself a tiny twill, and so on down: each level of weave fades in as you get close enough to resolve it | 0.26 | `droste-weave.js` |
+| 242 | Holo Houndstooth | A woven houndstooth check in which every tooth sits at its own depth inside the cloth, sliding against its neighbours as you move, under a fine twill face with a rainbow foil sheen | 0.41 | `holo-houndstooth.js` |
+| 243 | Light Lace | Plain linen with no lace on it at all: the lace is in the light, a warm soft-focus pool of sun through a curtain falling across the folds | 0.40 | `light-lace.js` |
+| 244 | Mercury Sequins | Sequins of liquid metal on midnight twill: mirror beads roll downhill, crowd together and merge into puddles at the hem | 0.62 | `mercury-sequins.js` |
+| 245 | Negative Velvet | Crushed velvet printed as its own photo negative: pale pile, swirling patches and a fuzzy edge sheen that arrive as ink, and shadows that glow pink to orange | 0.38 | `negative-velvet.js` |
+| 246 | Porcelain Silk | Celadon silk satin that turns to glazed porcelain wherever it bends, crazing into shards mended with gold kintsugi seams | 0.85 | `porcelain-silk.js` |
+| 247 | Pressed Garden Organza | Layers of sheer shot organza with pressed flowers and leaves floating between them at real parallax depth, and a soft moire where the layers cross | 0.35 | `pressed-garden-organza.js` |
+| 248 | Shadow Lamé | Matte black crêpe wherever the light lands, molten gold lamé in its own shadow and in the trough of every fold | 0.45 | `shadow-lame.js` |
+| 249 | Static Tweed | Chunky bouclé tweed spun from TV static: every knobbly loop is a tiny screen of flickering snow, trimmed with a colour-bar selvedge | 0.42 | `static-tweed.js` |
+| 250 | Viewer Pleats | Knife-pleated crepe whose crisp creases always turn to face you: orbit and the folds slide round, flashing their lining | 0.33 | `viewer-pleats.js` |
+| 251 | Weather Satin | Dove-grey duchess satin embroidered with small padded clouds that drift across the cloth, each trailing fine stitched rain | 0.50 | `weather-satin.js` |
 
 ## Too slow, set aside
 

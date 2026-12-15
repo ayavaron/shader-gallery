@@ -17,7 +17,8 @@ FAMILY_ORDER = ['Print & graphic', 'Painterly', 'Light & optics', 'Materials & c
                 'Fire', 'Fireworks', 'Pyrotechnics', 'Dye in water', 'Impossible optics',
                 'Cinematic lighting', 'Film & lens', 'Cel animation', 'Stop motion',
                 'Shenandoah: rock', 'Shenandoah: bark & wood', 'Shenandoah: forest floor',
-                'Shenandoah: water & ice', 'Shenandoah: built & historic']
+                'Shenandoah: water & ice', 'Shenandoah: built & historic',
+                'Early diffusion', 'Early Midjourney', 'Couture fabrics']
 
 previous = re.findall(r"from '\./([\w-]+)\.js'", INDEX.read_text(encoding='utf8')) if INDEX.exists() else []
 

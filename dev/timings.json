@@ -682,6 +682,91 @@
   ],
   "whiteoak-falls": [
    0.95
+  ],
+  "sd-extra-eyes": [
+   0.58
+  ],
+  "sd-gibberish-mural": [
+   0.65
+  ],
+  "sd-torn-poster": [
+   0.85
+  ],
+  "sd-mushroom-cumulus": [
+   0.71
+  ],
+  "sd-denoise-boil": [
+   0.5
+  ],
+  "sd-upscaled-4x": [
+   0.46
+  ],
+  "sd-too-many-fingers": [
+   0.25,
+   0.32
+  ],
+  "mj-paperback-monolith": [
+   0.63
+  ],
+  "mj-pompom-bloom": [
+   0.77
+  ],
+  "mj-melting-filigree": [
+   0.44
+  ],
+  "mj-ink-bleed": [
+   0.61
+  ],
+  "mj-overdetailed": [
+   0.59
+  ],
+  "mj-rim-haze": [
+   0.46
+  ],
+  "mj-pulp-title": [
+   0.59
+  ],
+  "mercury-sequins": [
+   0.62
+  ],
+  "shadow-lame": [
+   0.45
+  ],
+  "static-tweed": [
+   0.42
+  ],
+  "viewer-pleats": [
+   0.33
+  ],
+  "porcelain-silk": [
+   0.85
+  ],
+  "breathing-puffer": [
+   0.34
+  ],
+  "light-lace": [
+   0.4
+  ],
+  "droste-weave": [
+   0.26
+  ],
+  "pressed-garden-organza": [
+   0.35
+  ],
+  "negative-velvet": [
+   0.38
+  ],
+  "beetle-knit": [
+   0.26
+  ],
+  "weather-satin": [
+   0.5
+  ],
+  "chrome-denim": [
+   0.38
+  ],
+  "holo-houndstooth": [
+   0.41
   ]
  }
 }

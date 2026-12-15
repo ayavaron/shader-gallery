@@ -248,6 +248,37 @@ import homesteadChimney from './homestead-chimney.js';
 import orchardAppleBark from './orchard-apple-bark.js';
 import routedParkSign from './routed-park-sign.js';
 import trailConcretePost from './trail-concrete-post.js';
+// Early diffusion
+import sdDenoiseBoil from './sd-denoise-boil.js';
+import sdExtraEyes from './sd-extra-eyes.js';
+import sdGibberishMural from './sd-gibberish-mural.js';
+import sdMushroomCumulus from './sd-mushroom-cumulus.js';
+import sdTooManyFingers from './sd-too-many-fingers.js';
+import sdTornPoster from './sd-torn-poster.js';
+import sdUpscaled4x from './sd-upscaled-4x.js';
+// Early Midjourney
+import mjInkBleed from './mj-ink-bleed.js';
+import mjMeltingFiligree from './mj-melting-filigree.js';
+import mjOverdetailed from './mj-overdetailed.js';
+import mjPaperbackMonolith from './mj-paperback-monolith.js';
+import mjPompomBloom from './mj-pompom-bloom.js';
+import mjPulpTitle from './mj-pulp-title.js';
+import mjRimHaze from './mj-rim-haze.js';
+// Couture fabrics
+import beetleKnit from './beetle-knit.js';
+import breathingPuffer from './breathing-puffer.js';
+import chromeDenim from './chrome-denim.js';
+import drosteWeave from './droste-weave.js';
+import holoHoundstooth from './holo-houndstooth.js';
+import lightLace from './light-lace.js';
+import mercurySequins from './mercury-sequins.js';
+import negativeVelvet from './negative-velvet.js';
+import porcelainSilk from './porcelain-silk.js';
+import pressedGardenOrganza from './pressed-garden-organza.js';
+import shadowLame from './shadow-lame.js';
+import staticTweed from './static-tweed.js';
+import viewerPleats from './viewer-pleats.js';
+import weatherSatin from './weather-satin.js';
 
 export const SHADERS = [
   popHalftone,
@@ -473,4 +504,32 @@ export const SHADERS = [
   orchardAppleBark,
   routedParkSign,
   trailConcretePost,
+  sdDenoiseBoil,
+  sdExtraEyes,
+  sdGibberishMural,
+  sdMushroomCumulus,
+  sdTooManyFingers,
+  sdTornPoster,
+  sdUpscaled4x,
+  mjInkBleed,
+  mjMeltingFiligree,
+  mjOverdetailed,
+  mjPaperbackMonolith,
+  mjPompomBloom,
+  mjPulpTitle,
+  mjRimHaze,
+  beetleKnit,
+  breathingPuffer,
+  chromeDenim,
+  drosteWeave,
+  holoHoundstooth,
+  lightLace,
+  mercurySequins,
+  negativeVelvet,
+  porcelainSilk,
+  pressedGardenOrganza,
+  shadowLame,
+  staticTweed,
+  viewerPleats,
+  weatherSatin,
 ];
