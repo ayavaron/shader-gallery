@@ -279,6 +279,13 @@ import shadowLame from './shadow-lame.js';
 import staticTweed from './static-tweed.js';
 import viewerPleats from './viewer-pleats.js';
 import weatherSatin from './weather-satin.js';
+// Statuary
+import statueBronze from './statue-bronze.js';
+import statueCopper from './statue-copper.js';
+import statueGold from './statue-gold.js';
+import statueMarble from './statue-marble.js';
+import statuePewter from './statue-pewter.js';
+import statuePlaster from './statue-plaster.js';
 
 export const SHADERS = [
   popHalftone,
@@ -532,4 +539,10 @@ export const SHADERS = [
   staticTweed,
   viewerPleats,
   weatherSatin,
+  statueBronze,
+  statueCopper,
+  statueGold,
+  statueMarble,
+  statuePewter,
+  statuePlaster,
 ];

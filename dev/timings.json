@@ -767,6 +767,24 @@
   ],
   "holo-houndstooth": [
    0.41
+  ],
+  "statue-bronze": [
+   0.54
+  ],
+  "statue-copper": [
+   0.59
+  ],
+  "statue-pewter": [
+   0.56
+  ],
+  "statue-marble": [
+   0.55
+  ],
+  "statue-plaster": [
+   0.5
+  ],
+  "statue-gold": [
+   0.51
   ]
  }
 }

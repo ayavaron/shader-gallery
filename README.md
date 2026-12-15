@@ -1,6 +1,6 @@
 # Shader Gallery: non-realistic
 
-A three.js page for making, comparing and collecting shaders (251 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks, analog animation, the materials of Shenandoah National Park, the glitches of early AI image generators and impossible couture fabrics. Each shader
+A three.js page for making, comparing and collecting shaders (257 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks, analog animation, the materials of Shenandoah National Park, the glitches of early AI image generators impossible couture fabrics and cinematic statue materials. Each shader
 mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
 later three.js project.
 
@@ -222,7 +222,7 @@ Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-s
 
 ## Catalogue
 
-251 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+257 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
 check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
 quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
 Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
@@ -612,6 +612,17 @@ Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it
 | 249 | Static Tweed | Chunky bouclé tweed spun from TV static: every knobbly loop is a tiny screen of flickering snow, trimmed with a colour-bar selvedge | 0.42 | `static-tweed.js` |
 | 250 | Viewer Pleats | Knife-pleated crepe whose crisp creases always turn to face you: orbit and the folds slide round, flashing their lining | 0.33 | `viewer-pleats.js` |
 | 251 | Weather Satin | Dove-grey duchess satin embroidered with small padded clouds that drift across the cloth, each trailing fine stitched rain | 0.50 | `weather-satin.js` |
+
+### Statuary
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 252 | Statue Bronze | Cast bronze in a dark gallery: brown patina, verdigris bloom in the pits and rain drips, and a golden shine where hands have rubbed it | 0.54 | `statue-bronze.js` |
+| 253 | Statue Copper | Hammered sheet copper from a colossal statue: planished facets, salmon metal weathering through brown oxide to pale green in rain streaks | 0.59 | `statue-copper.js` |
+| 254 | Statue Gilding | A gilded statue: mirror-bright leaf laid in overlapping squares, rubbed through to red bole on the high points, dirt dulled into the hollows | 0.51 | `statue-gold.js` |
+| 255 | Statue Marble | Carved statuary marble: light sinks in and glows through the thin parts, faint grey veins, sugar-crystal sparkle, grime in the hollows and rain-washed tops | 0.55 | `statue-marble.js` |
+| 256 | Statue Pewter | A pewter figure: soft blue-grey metal with a hazy glow, soft grey oxide in the hollows and a faint satin where it has been rubbed | 0.56 | `statue-pewter.js` |
+| 257 | Statue Plaster | A clean, finished plaster cast: chalky matte white with a fine grain, a soft terminator, a few air-bubble pinholes and a little dust on the upward faces | 0.50 | `statue-plaster.js` |
 
 ## Too slow, set aside
 
