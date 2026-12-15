@@ -1,6 +1,6 @@
 # Shader Gallery: non-realistic
 
-A three.js page for making, comparing and collecting shaders (183 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks and analog animation. Each shader
+A three.js page for making, comparing and collecting shaders (223 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks, analog animation and the materials of Shenandoah National Park. Each shader
 mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
 later three.js project.
 
@@ -222,7 +222,7 @@ Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-s
 
 ## Catalogue
 
-183 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+223 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
 check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
 quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
 Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
@@ -504,6 +504,71 @@ Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it
 | 181 | Foam Latex Wear | Painted foam latex puppet skin, rubbed back to bare foam where it gets handled | 0.76 | `foam-latex-wear.js` |
 | 182 | Replacement Seam | Replacement-face puppet: printed parts meet at split lines and swap for mismatched copies | 0.43 | `replacement-seam.js` |
 | 183 | Thumbprint Clay | Plasticine re-sculpted every frame: thumbprints, tool smears and lint that hop on twos | 0.86 | `thumbprint-clay.js` |
+
+### Shenandoah: rock
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 184 | Antietam Quartzite | Hard beach sand turned to stone: sugary off-white quartzite breaking into square blocks along its beds and joints, rust weeping from the cracks, and clusters of Skolithos worm burrows as small dark pits | 1.21 | `antietam-quartzite.js` |
+| 185 | Blackrock Talus | The boulder field on Blackrock Summit: a jumble of big angular quartzite blocks, tipped and stacked at every height, crusted with grey-green and black lichen, with black voids between | 1.53 | `blackrock-talus.js` |
+| 186 | Catoctin Greenstone | Old lava from the Blue Ridge crest: dull, mottled grey-green metabasalt whose soft weathered skin peels off in thin flakes, with a few small pale gas-bubble fillings and rusty hairline fractures | 1.26 | `catoctin-greenstone.js` |
+| 187 | Epidote Veins | Grey-green greenstone shot through with pistachio-green epidote and milky quartz: veins that pinch, swell and cross, standing proud and a little glassy where freshly broken | 0.91 | `epidote-veins.js` |
+| 188 | Greenstone Columns | The underside of Compton Peak: lava that cooled into polygonal columns, their weathered ends stepped at different heights, joints dark and mossy | 1.15 | `greenstone-columns.js` |
+| 189 | Hampton Phyllite | Silvery phyllite from the western foothills: paper-thin cleavage sheets breaking back in steps, crinkled into tiny folds, satiny in the light and rusting along the layers | 0.58 | `hampton-phyllite.js` |
+| 190 | Iron Seep Rock | A weeping roadcut on Skyline Drive: dark wet ledges under a thin sheet of trickling water, orange-red iron bloom where it runs and slick green-black algae at its edges | 0.80 | `iron-seep-rock.js` |
+| 191 | Old Rag Granite | The billion-year-old summit granite of Old Rag: thumb-sized pink feldspar, glassy blue-grey quartz and black specks, rounded by weather, split by joints and spotted with lichen | 1.21 | `old-rag-granite.js` |
+
+### Shenandoah: bark & wood
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 192 | Black Birch Bark | Sweet birch: satin cherry-black bark stitched with pale horizontal lenticels, breaking into thick curling plates where the trunk is old | 0.71 | `black-birch-bark.js` |
+| 193 | Chestnut Oak Bark | The ridge-top oak of the Blue Ridge: massive, flat-topped, near-black ridges broken into long blocks, with V-furrows deep enough to lose a finger in and cinnamon inner bark at the bottom | 1.16 | `chestnut-oak-bark.js` |
+| 194 | Ghost Hemlock | A hemlock the adelgid killed: bark gone, the bare wood weathered silver, split by leaning checks and grooved with beetle galleries, a few rusty bark scales still hanging on | 1.17 | `ghost-hemlock.js` |
+| 195 | Mountain Laurel Burl | The laurel-hell stem: cinnamon bark shredding in thin strips over wood that twists, flutes and knots like rope | 0.83 | `mountain-laurel-burl.js` |
+| 196 | Shagbark Hickory | Long grey strips sprung loose at both ends and curling off the trunk like shingles in a storm, each one throwing a shadow into the dark gap behind it | 1.09 | `shagbark-hickory.js` |
+| 197 | Sycamore Bark | The ghost tree of the river bottom: thick brown plates curling at the edges and flaking off a smooth skin of bone white, cream and olive, with river light playing up the trunk | 0.90 | `sycamore-bark.js` |
+| 198 | Trail Blaze Bark | An Appalachian Trail oak: one white two-by-six blaze brushed over rough bark, thin in the furrows and chipping off the ridge edges, with last decade's blaze fading beside it | 1.05 | `trail-blaze-bark.js` |
+| 199 | Tulip Poplar Bark | The straight grey column of the cove forest: light ridges braided into a tight net of long diamonds, with chalk-white furrow floors between them | 0.52 | `tulip-poplar-bark.js` |
+
+### Shenandoah: forest floor
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 200 | Big Meadows Sphagnum | The Big Meadows bog underfoot: spongy peat-moss hummocks, green up the sides and gold and wine red on top, glistening wet, tea-dark water in the hollows | 1.38 | `big-meadows-sphagnum.js` |
+| 201 | Blueberry Heath | Big Meadows in October: lowbush blueberry gone scarlet and crimson, small glossy leaves on thin red twigs, a last few dusty-blue berries | 1.19 | `blueberry-heath.js` |
+| 202 | Cushion Moss | A boulder under moss: plump pincushions on a sheet of feather moss, older pads gone bronze, dew catching the light | 1.45 | `cushion-moss.js` |
+| 203 | Hay-scented Fern | A hay-scented fern glade seen from above: lacy twice-cut fronds arching over one another, bright green with the first few gone gold | 1.24 | `hayscented-fern.js` |
+| 204 | Oak Leaf Litter | October on the trail: white oak, red oak and maple leaves fallen in layers, curled at the edges, the damp ones dark underneath | 1.59 | `oak-leaf-litter.js` |
+| 205 | Rock Tripe | Umbilicaria on a greenstone boulder: leathery blistered plates pinned at the navel, edges curling up black, olive where the rain has reached | 1.47 | `rock-tripe.js` |
+| 206 | Sulphur Shelf | Chicken of the woods: fat orange brackets with sulphur-yellow lips, stacked and ruffled on dark wet oak bark | 1.30 | `sulphur-shelf.js` |
+| 207 | Turkey Tail | Trametes versicolor shingling a fallen log: thin fans ringed in brown, tan, slate blue and cream, velvet in every other band | 1.45 | `turkey-tail.js` |
+
+### Shenandoah: water & ice
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 208 | Brook Pebbles | A brook-trout run seen through clear, gently rippling shallows: rounded quartzite and greenstone pebbles with caustic light dancing over them | 0.98 | `brook-pebbles.js` |
+| 209 | Frosted Leaves | Hoarfrost on the forest floor: drifts of fallen oak, maple and beech leaves, every rim and vein fringed with white crystals | 1.07 | `frosted-leaves.js` |
+| 210 | Hawksbill Rime | Winter on Hawksbill summit: feathery white rime built out sideways into the wind over rock and twigs, crystalline and fragile | 1.04 | `hawksbill-rime.js` |
+| 211 | Muddy Trail Clay | A trail after rain: red-brown Blue Ridge clay with boot-tread prints, rainwater standing in them, a few pebbles and leaves pressed in | 1.46 | `muddy-trail-clay.js` |
+| 212 | Puddle Ice Skin | A frozen trail puddle: a thin skin of clear and white ice with radiating crystal feathers, trapped air bubbles and dark leaves showing through | 0.50 | `puddle-ice-skin.js` |
+| 213 | Roadcut Icicles | A Skyline Drive roadcut in January: rippled frozen-seep curtains with icicle fringes along the ledges, milky blue-white over dark greenstone | 1.12 | `roadcut-icicles.js` |
+| 214 | Spray-Zone Moss | Beside the falls: dripping, glistening bright green moss cushions and liverworts on black wet rock, drops running down the stone | 1.13 | `spray-zone-moss.js` |
+| 215 | Whiteoak Falls | Whiteoak Canyon: water sheeting down fractured greenstone steps, glassy on the treads, white over each lip, foam where it lands | 0.95 | `whiteoak-falls.js` |
+
+### Shenandoah: built & historic
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 216 | CCC Guard Wall | The 1930s rock walls along Skyline Drive: massive rough greenstone and granite in a rubble-ashlar mix, each stone domed and rock-faced, dark mortar raked deep between them, lichen crusting the tops | 1.23 | `ccc-guard-wall.js` |
+| 217 | Split Shake Roof | A hand-split shake roof gone silver: overlapping courses of uneven shakes with thick butts and curled edges, moss and fallen pine needles caught in the laps | 1.23 | `cedar-shake-roof.js` |
+| 218 | Chestnut Split Rail | An old American chestnut fence rail: split, never sawn, its torn grain stepping in long ragged terraces, weathered silver, opened by deep checks and patched with green lichen | 1.30 | `chestnut-split-rail.js` |
+| 219 | Chinked Log Shelter | The back wall of an Appalachian Trail hut: hewn logs stacked one on another, scalloped by the adze and weathered grey-brown, with pale lime chinking pressed into the gaps | 1.32 | `chinked-log-shelter.js` |
+| 220 | Homestead Chimney | The last chimney of a hollow homestead: fieldstone laid in crumbling clay mortar, the firebox black with old soot, moss on the ledges and Virginia creeper turning red over it all | 1.35 | `homestead-chimney.js` |
+| 221 | Old Orchard Apple Bark | An apple tree left from the Skyland orchards: gnarled grey-brown bark lifting in small scaly plates over orange underbark, patched with lichen and ringed by old pruning wounds | 1.00 | `orchard-apple-bark.js` |
+| 222 | Routed Park Sign | A trailhead signpost: a dark brown stained board with a few lines of big routed letters painted cream-yellow, plain varnished wood around them, greying at the edges | 0.59 | `routed-park-sign.js` |
+| 223 | AT Concrete Post | An Appalachian Trail marker post: weathered grey concrete with its aggregate showing, chipped and streaked, wearing a stamped aluminium band | 0.98 | `trail-concrete-post.js` |
 
 ## Too slow, set aside
 

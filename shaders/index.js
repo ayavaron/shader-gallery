@@ -203,6 +203,51 @@ import cutoutPaper from './cutout-paper.js';
 import foamLatexWear from './foam-latex-wear.js';
 import replacementSeam from './replacement-seam.js';
 import thumbprintClay from './thumbprint-clay.js';
+// Shenandoah: rock
+import antietamQuartzite from './antietam-quartzite.js';
+import blackrockTalus from './blackrock-talus.js';
+import catoctinGreenstone from './catoctin-greenstone.js';
+import epidoteVeins from './epidote-veins.js';
+import greenstoneColumns from './greenstone-columns.js';
+import hamptonPhyllite from './hampton-phyllite.js';
+import ironSeepRock from './iron-seep-rock.js';
+import oldRagGranite from './old-rag-granite.js';
+// Shenandoah: bark & wood
+import blackBirchBark from './black-birch-bark.js';
+import chestnutOakBark from './chestnut-oak-bark.js';
+import ghostHemlock from './ghost-hemlock.js';
+import mountainLaurelBurl from './mountain-laurel-burl.js';
+import shagbarkHickory from './shagbark-hickory.js';
+import sycamoreBark from './sycamore-bark.js';
+import trailBlazeBark from './trail-blaze-bark.js';
+import tulipPoplarBark from './tulip-poplar-bark.js';
+// Shenandoah: forest floor
+import bigMeadowsSphagnum from './big-meadows-sphagnum.js';
+import blueberryHeath from './blueberry-heath.js';
+import cushionMoss from './cushion-moss.js';
+import hayscentedFern from './hayscented-fern.js';
+import oakLeafLitter from './oak-leaf-litter.js';
+import rockTripe from './rock-tripe.js';
+import sulphurShelf from './sulphur-shelf.js';
+import turkeyTail from './turkey-tail.js';
+// Shenandoah: water & ice
+import brookPebbles from './brook-pebbles.js';
+import frostedLeaves from './frosted-leaves.js';
+import hawksbillRime from './hawksbill-rime.js';
+import muddyTrailClay from './muddy-trail-clay.js';
+import puddleIceSkin from './puddle-ice-skin.js';
+import roadcutIcicles from './roadcut-icicles.js';
+import sprayZoneMoss from './spray-zone-moss.js';
+import whiteoakFalls from './whiteoak-falls.js';
+// Shenandoah: built & historic
+import cccGuardWall from './ccc-guard-wall.js';
+import cedarShakeRoof from './cedar-shake-roof.js';
+import chestnutSplitRail from './chestnut-split-rail.js';
+import chinkedLogShelter from './chinked-log-shelter.js';
+import homesteadChimney from './homestead-chimney.js';
+import orchardAppleBark from './orchard-apple-bark.js';
+import routedParkSign from './routed-park-sign.js';
+import trailConcretePost from './trail-concrete-post.js';
 
 export const SHADERS = [
   popHalftone,
@@ -388,4 +433,44 @@ export const SHADERS = [
   foamLatexWear,
   replacementSeam,
   thumbprintClay,
+  antietamQuartzite,
+  blackrockTalus,
+  catoctinGreenstone,
+  epidoteVeins,
+  greenstoneColumns,
+  hamptonPhyllite,
+  ironSeepRock,
+  oldRagGranite,
+  blackBirchBark,
+  chestnutOakBark,
+  ghostHemlock,
+  mountainLaurelBurl,
+  shagbarkHickory,
+  sycamoreBark,
+  trailBlazeBark,
+  tulipPoplarBark,
+  bigMeadowsSphagnum,
+  blueberryHeath,
+  cushionMoss,
+  hayscentedFern,
+  oakLeafLitter,
+  rockTripe,
+  sulphurShelf,
+  turkeyTail,
+  brookPebbles,
+  frostedLeaves,
+  hawksbillRime,
+  muddyTrailClay,
+  puddleIceSkin,
+  roadcutIcicles,
+  sprayZoneMoss,
+  whiteoakFalls,
+  cccGuardWall,
+  cedarShakeRoof,
+  chestnutSplitRail,
+  chinkedLogShelter,
+  homesteadChimney,
+  orchardAppleBark,
+  routedParkSign,
+  trailConcretePost,
 ];
