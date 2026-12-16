@@ -785,6 +785,102 @@
   ],
   "statue-gold": [
    0.51
+  ],
+  "mown-lawn": [
+   1.06
+  ],
+  "meadow-seedheads": [
+   1.38
+  ],
+  "golden-savanna": [
+   1.37
+  ],
+  "marram-dune": [
+   1.39
+  ],
+  "tussock-moor": [
+   1.48
+  ],
+  "dewy-bluegrass": [
+   1.23
+  ],
+  "putting-green": [
+   0.82
+  ],
+  "wheat-stalks": [
+   1.19
+  ],
+  "ivy-wall": [
+   1.08
+  ],
+  "ginkgo-carpet": [
+   1.04
+  ],
+  "backlit-maple": [
+   1.13
+  ],
+  "monstera-jungle": [
+   0.97
+  ],
+  "lily-pads": [
+   1.04
+  ],
+  "eucalyptus-silver": [
+   0.92
+  ],
+  "banana-leaf-tatters": [
+   0.98
+  ],
+  "pine-needle-duff": [
+   1.19
+  ],
+  "tilled-furrows": [
+   0.69
+  ],
+  "red-laterite": [
+   0.67
+  ],
+  "chernozem": [
+   0.65
+  ],
+  "peat-face": [
+   0.72
+  ],
+  "potting-mix": [
+   0.77
+  ],
+  "mycelium-soil": [
+   0.97
+  ],
+  "tidal-mudflat": [
+   0.86
+  ],
+  "root-soil": [
+   0.78
+  ],
+  "boxwood-topiary": [
+   0.82
+  ],
+  "privet-hedge": [
+   0.87
+  ],
+  "lavender-rows": [
+   0.84
+  ],
+  "rhododendron-bloom": [
+   0.87
+  ],
+  "holly-berries": [
+   0.85
+  ],
+  "sagebrush": [
+   0.86
+  ],
+  "hydrangea-heads": [
+   0.9
+  ],
+  "bramble-thicket": [
+   0.89
   ]
  }
 }

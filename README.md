@@ -1,6 +1,6 @@
 # Shader Gallery: non-realistic
 
-A three.js page for making, comparing and collecting shaders (257 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks, analog animation, the materials of Shenandoah National Park, the glitches of early AI image generators impossible couture fabrics and cinematic statue materials. Each shader
+A three.js page for making, comparing and collecting shaders (289 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks, analog animation, the materials of Shenandoah National Park, the glitches of early AI image generators, impossible couture fabrics, cinematic statue materials and fluffy grass, leaves, soil and bushes. Each shader
 mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
 later three.js project.
 
@@ -222,7 +222,7 @@ Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-s
 
 ## Catalogue
 
-257 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+289 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
 check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
 quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
 Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
@@ -623,6 +623,58 @@ Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it
 | 255 | Statue Marble | Carved statuary marble: light sinks in and glows through the thin parts, faint grey veins, sugar-crystal sparkle, grime in the hollows and rain-washed tops | 0.55 | `statue-marble.js` |
 | 256 | Statue Pewter | A pewter figure: soft blue-grey metal with a hazy glow, soft grey oxide in the hollows and a faint satin where it has been rubbed | 0.56 | `statue-pewter.js` |
 | 257 | Statue Plaster | A clean, finished plaster cast: chalky matte white with a fine grain, a soft terminator, a few air-bubble pinholes and a little dust on the upward faces | 0.50 | `statue-plaster.js` |
+
+### Grass
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 258 | Dewy Bluegrass | A morning lawn of blue-green grass, soft and bowed under dew: beads strung along every blade, winking in cool early light | 1.23 | `dewy-bluegrass.js` |
+| 259 | Golden Savanna | Sun-bleached savanna as soft golden bunches: tall straw tufts fountaining from their crowns, warm bare earth between them, a dusty haze drifting over | 1.37 | `golden-savanna.js` |
+| 260 | Marram Dune | A soft dune: blue-green marram tufts combed one way by the wind, pale sand between them with ripples that fade into a scoured hollow round each clump | 1.39 | `marram-dune.js` |
+| 261 | Meadow Seedheads | A tall summer meadow gone soft: arching blades in mixed greens and straw, and stems tipped with downy seed plumes that glow against the light and nod in the wind | 1.38 | `meadow-seedheads.js` |
+| 262 | Mown Lawn | A plush, freshly cut lawn: short soft tufts brushed one way, then the other, so the stripes show light and dark; a few pale clippings left on top | 1.06 | `mown-lawn.js` |
+| 263 | Putting Green | A putting green like felt: a very short, dense, velvety pile whose grain swirls show as a sheen that turns light or dark with the view, crossed by faint mower lines | 0.82 | `putting-green.js` |
+| 264 | Tussock Moor | Moorland as a field of pom-poms: big rounded tussocks of tawny and olive grass, dead blades bleached pale and drooping, dark wet peat glinting in the hollows | 1.48 | `tussock-moor.js` |
+| 265 | Wheat Stalks | A ripe wheat field, soft as a brush: golden stalks with plump bearded ears, the awns a glowing haze of fine hairs, leaning in slow waves as the wind crosses | 1.19 | `wheat-stalks.js` |
+
+### Leaves
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 266 | Backlit Maple | Fluffy canopy clumps of a maple against the light: plump five-pointed leaves glowing green, red at the tips, darker where one lies under another | 1.13 | `backlit-maple.js` |
+| 267 | Banana Leaf Tatters | Banana leaves the wind has been at, in plush: big puffy drooping blades torn into fat ribbons along their veins, the torn ends dried brown | 0.98 | `banana-leaf-tatters.js` |
+| 268 | Silver Dollar Eucalyptus | Fluffy sprays of silver-dollar eucalyptus: fat round blue-grey leaves thick with powdery bloom, greener where it has rubbed off, pink stems in the gaps | 0.92 | `eucalyptus-silver.js` |
+| 269 | Ginkgo Carpet | Heaped piles of plush ginkgo fans: butter-yellow, pleated from the stalk, notched at the rim, a few still edged in green | 1.04 | `ginkgo-carpet.js` |
+| 270 | Ivy Wall | Plush ivy smothering everything: fat cushions heaped with dark five-lobed leaves, soft and glossy, pale veins fanning from each stalk | 1.08 | `ivy-wall.js` |
+| 271 | Lily Pads | Puffy rafts of lily pads on glossy dark water: plump round cushions with a slit and a pale rim, a few blushing red, a soft pink flower here and there | 1.04 | `lily-pads.js` |
+| 272 | Monstera Jungle | Stuffed-toy monstera: big soft green hearts arching over one another, slashed to the rim and pierced with holes, the leaf below showing through | 0.97 | `monstera-jungle.js` |
+| 273 | Pine Needle Duff | A pine floor you could sleep on: springy heaps of fuzzy needle tufts in rust and straw over greyer ones, with a plush cone here and there | 1.19 | `pine-needle-duff.js` |
+
+### Soil
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 274 | Chernozem | Black prairie earth as cocoa powder: deep chocolate clumps, plump and dusty with warm fuzzy tops | 0.65 | `chernozem.js` |
+| 275 | Mycelium Soil | Forest humus under the leaves: plump soft clumps of chocolate soil laced with downy white mycelium, threads forking outward in fans from each knot, a few tiny mushroom pins coming up | 0.97 | `mycelium-soil.js` |
+| 276 | Peat Face | A cut peat bank as dark brown felt: fluffy fibrous clumps, stringy tufts of old sedge lying across them, soft darker and paler layers running through | 0.72 | `peat-face.js` |
+| 277 | Potting Mix | A fresh bag of compost, light as wool: fluffy brown coir tufts with soft round perlite puffs like popcorn, rounded tan bark chips and small golden vermiculite pads | 0.77 | `potting-mix.js` |
+| 278 | Red Laterite | Tropical red earth as soft terracotta wool: plump rust clumps, ochre and maroon patches drifting through them, pale dust felted onto every top | 0.67 | `red-laterite.js` |
+| 279 | Root Soil | A cut bank in wool: fluffy chocolate topsoil over pale plush subsoil, roots running through both like plump fuzzy yarn in two thicknesses | 0.78 | `root-soil.js` |
+| 280 | Tidal Mudflat | An estuary at low tide, soft as suede: mounded grey-brown silt in gentle pillows, faint ripples running over them, small glassy puddles holding the sky | 0.86 | `tidal-mudflat.js` |
+| 281 | Tilled Furrows | A ploughed field made of felt: soft rolled ridges of fluffy tilth, plump warm-brown clods running along the rows, paler down on the crests, a few straws laid in | 0.69 | `tilled-furrows.js` |
+
+### Bushes
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 282 | Boxwood Topiary | Fluffy clipped box: a few big plush cushions of tiny round leaves, smooth as felt, with pale tufts of new growth already past the shears | 0.82 | `boxwood-topiary.js` |
+| 283 | Bramble Thicket | A fluffy bramble thicket: big soft clumps of toothed leaves, thorny canes arching through the cool gaps, plump blackberries ripening red to purple to black | 0.89 | `bramble-thicket.js` |
+| 284 | Holly Berries | Fluffy holly: big plush dark clumps of soft spiny leaves with a gentle shine, bright red berries nestled in clusters, some clumps edged in cream | 0.85 | `holly-berries.js` |
+| 285 | Hydrangea Heads | Fluffy hydrangea: plump pompom mopheads of four-petal florets in blue, lilac and pink, riding on big plush clumps of broad leaves | 0.90 | `hydrangea-heads.js` |
+| 286 | Lavender Rows | Fluffy lavender: big dusty silver-green mounds brushed upward, each crowned with plump purple flower spikes | 0.84 | `lavender-rows.js` |
+| 287 | Privet Hedge | A fluffy privet hedge in June: big billowing clumps of soft oval leaves, dark twigs in the cool gaps, plump creamy flower puffs | 0.87 | `privet-hedge.js` |
+| 288 | Rhododendron Bloom | A fluffy rhododendron in May: plump pink pompom trusses of five-lobed flowers with pale freckled throats, riding on big plush leaf clumps | 0.87 | `rhododendron-bloom.js` |
+| 289 | Sagebrush | Fluffy high-desert sage: big silvery felt mounds of soft three-lobed leaves on gnarled grey stems, warm sand showing between the bushes | 0.86 | `sagebrush.js` |
 
 ## Too slow, set aside
 

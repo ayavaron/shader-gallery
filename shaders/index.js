@@ -286,6 +286,42 @@ import statueGold from './statue-gold.js';
 import statueMarble from './statue-marble.js';
 import statuePewter from './statue-pewter.js';
 import statuePlaster from './statue-plaster.js';
+// Grass
+import dewyBluegrass from './dewy-bluegrass.js';
+import goldenSavanna from './golden-savanna.js';
+import marramDune from './marram-dune.js';
+import meadowSeedheads from './meadow-seedheads.js';
+import mownLawn from './mown-lawn.js';
+import puttingGreen from './putting-green.js';
+import tussockMoor from './tussock-moor.js';
+import wheatStalks from './wheat-stalks.js';
+// Leaves
+import backlitMaple from './backlit-maple.js';
+import bananaLeafTatters from './banana-leaf-tatters.js';
+import eucalyptusSilver from './eucalyptus-silver.js';
+import ginkgoCarpet from './ginkgo-carpet.js';
+import ivyWall from './ivy-wall.js';
+import lilyPads from './lily-pads.js';
+import monsteraJungle from './monstera-jungle.js';
+import pineNeedleDuff from './pine-needle-duff.js';
+// Soil
+import chernozem from './chernozem.js';
+import myceliumSoil from './mycelium-soil.js';
+import peatFace from './peat-face.js';
+import pottingMix from './potting-mix.js';
+import redLaterite from './red-laterite.js';
+import rootSoil from './root-soil.js';
+import tidalMudflat from './tidal-mudflat.js';
+import tilledFurrows from './tilled-furrows.js';
+// Bushes
+import boxwoodTopiary from './boxwood-topiary.js';
+import brambleThicket from './bramble-thicket.js';
+import hollyBerries from './holly-berries.js';
+import hydrangeaHeads from './hydrangea-heads.js';
+import lavenderRows from './lavender-rows.js';
+import privetHedge from './privet-hedge.js';
+import rhododendronBloom from './rhododendron-bloom.js';
+import sagebrush from './sagebrush.js';
 
 export const SHADERS = [
   popHalftone,
@@ -545,4 +581,36 @@ export const SHADERS = [
   statueMarble,
   statuePewter,
   statuePlaster,
+  dewyBluegrass,
+  goldenSavanna,
+  marramDune,
+  meadowSeedheads,
+  mownLawn,
+  puttingGreen,
+  tussockMoor,
+  wheatStalks,
+  backlitMaple,
+  bananaLeafTatters,
+  eucalyptusSilver,
+  ginkgoCarpet,
+  ivyWall,
+  lilyPads,
+  monsteraJungle,
+  pineNeedleDuff,
+  chernozem,
+  myceliumSoil,
+  peatFace,
+  pottingMix,
+  redLaterite,
+  rootSoil,
+  tidalMudflat,
+  tilledFurrows,
+  boxwoodTopiary,
+  brambleThicket,
+  hollyBerries,
+  hydrangeaHeads,
+  lavenderRows,
+  privetHedge,
+  rhododendronBloom,
+  sagebrush,
 ];
