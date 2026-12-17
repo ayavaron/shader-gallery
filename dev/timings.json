@@ -881,6 +881,45 @@
   ],
   "bramble-thicket": [
    0.89
+  ],
+  "terrace-cliff": [
+   0.52
+  ],
+  "rutted-road": [
+   0.75
+  ],
+  "tideline-sand": [
+   0.62
+  ],
+  "lagoon-shallows": [
+   0.45
+  ],
+  "canopy-clump": [
+   0.84
+  ],
+  "thicket-wall": [
+   0.92
+  ],
+  "palm-frond": [
+   0.3
+  ],
+  "jaguar-coat": [
+   1.0
+  ],
+  "faded-drill": [
+   0.33
+  ],
+  "corrugated-tin": [
+   0.67
+  ],
+  "palisade-logs": [
+   0.44
+  ],
+  "aviation-stripes": [
+   0.59
+  ],
+  "stencil-crate": [
+   0.48
   ]
  }
 }

@@ -322,6 +322,20 @@ import lavenderRows from './lavender-rows.js';
 import privetHedge from './privet-hedge.js';
 import rhododendronBloom from './rhododendron-bloom.js';
 import sagebrush from './sagebrush.js';
+// Island Outpost
+import aviationStripes from './aviation-stripes.js';
+import canopyClump from './canopy-clump.js';
+import corrugatedTin from './corrugated-tin.js';
+import fadedDrill from './faded-drill.js';
+import jaguarCoat from './jaguar-coat.js';
+import lagoonShallows from './lagoon-shallows.js';
+import palisadeLogs from './palisade-logs.js';
+import palmFrond from './palm-frond.js';
+import ruttedRoad from './rutted-road.js';
+import stencilCrate from './stencil-crate.js';
+import terraceCliff from './terrace-cliff.js';
+import thicketWall from './thicket-wall.js';
+import tidelineSand from './tideline-sand.js';
 
 export const SHADERS = [
   popHalftone,
@@ -613,4 +627,17 @@ export const SHADERS = [
   privetHedge,
   rhododendronBloom,
   sagebrush,
+  aviationStripes,
+  canopyClump,
+  corrugatedTin,
+  fadedDrill,
+  jaguarCoat,
+  lagoonShallows,
+  palisadeLogs,
+  palmFrond,
+  ruttedRoad,
+  stencilCrate,
+  terraceCliff,
+  thicketWall,
+  tidelineSand,
 ];

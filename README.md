@@ -1,6 +1,6 @@
 # Shader Gallery: non-realistic
 
-A three.js page for making, comparing and collecting shaders (289 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks, analog animation, the materials of Shenandoah National Park, the glitches of early AI image generators, impossible couture fabrics, cinematic statue materials and fluffy grass, leaves, soil and bushes. Each shader
+A three.js page for making, comparing and collecting shaders (302 so far): non-realistic looks, heightened real-world materials, natural phenomena, impossible optics, cinematic film looks, analog animation, the materials of Shenandoah National Park, the glitches of early AI image generators, impossible couture fabrics, cinematic statue materials, fluffy grass, leaves, soil and bushes, and the low-poly tropical outpost of a first-person island raid game. Each shader
 mixes several 3D shading ideas, and each lives in its own file so you can lift it into any
 later three.js project.
 
@@ -222,7 +222,7 @@ Object-space patterns (`vObjPos`) stick to the surface as objects move. Screen-s
 
 ## Catalogue
 
-289 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
+302 shaders. Cost is GPU ms per frame at 1920×1080 with 4× MSAA in the gallery scene, from one
 check-page run on an RTX 4060 Ti (2026-12-08) with other GPU work going on, so read them as relative;
 quieter runs measured about a third lower. Cube-map shaders also list their cost with the feedback source on.
 Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it mixes.
@@ -675,6 +675,24 @@ Raw numbers: `dev/timings.json`. Each file's `concepts` field lists the ideas it
 | 287 | Privet Hedge | A fluffy privet hedge in June: big billowing clumps of soft oval leaves, dark twigs in the cool gaps, plump creamy flower puffs | 0.87 | `privet-hedge.js` |
 | 288 | Rhododendron Bloom | A fluffy rhododendron in May: plump pink pompom trusses of five-lobed flowers with pale freckled throats, riding on big plush leaf clumps | 0.87 | `rhododendron-bloom.js` |
 | 289 | Sagebrush | Fluffy high-desert sage: big silvery felt mounds of soft three-lobed leaves on gnarled grey stems, warm sand showing between the bushes | 0.86 | `sagebrush.js` |
+
+### Island Outpost
+
+| # | Shader | Look | ms | File |
+|---|---|---|---|---|
+| 290 | Aviation Stripes | Radio-mast paint in the salt wind: bold international-orange and chalky white bands, chipped along the tape lines and in patches to dark steel, with rust weeping down from every chip | 0.59 | `aviation-stripes.js` |
+| 291 | Canopy Clump | A low-poly jungle crown read at a distance: a few big rounded leaf lobes, each lit like a little dome from sun-gold to deep green, teal in the creases, glowing warm at the rim against the sun | 0.84 | `canopy-clump.js` |
+| 292 | Corrugated Tin | Hut roofing seen from across the clearing: sun-faded red sheets lapped one over the next, peeling to bright zinc, rust running from every row of nails, long streaks of sun along the ribs | 0.67 | `corrugated-tin.js` |
+| 293 | Faded Drill | Plain sun-faded cotton drill for figures seen in groups: two flat bands of one colour, faint big seams, dust on the shoulders and sweat dark in the hollows | 0.33 | `faded-drill.js` |
+| 294 | Jaguar Coat | A big-cat coat sized to read across a clearing: golden-orange fur, broken black rosettes round darker-gold hearts, a cream belly and a shadowed spine | 1.00 | `jaguar-coat.js` |
+| 295 | Lagoon Shallows | Opaque tropical shallows seen from above: pale sandbars under turquoise, deepening to teal in soft steps, slow wave bands and a sparse twinkle of sun glitter | 0.45 | `lagoon-shallows.js` |
+| 296 | Palisade Logs | A camp stockade of split logs stood side by side: sun-bleached silver faces, black gaps between them, damp dark feet, two bands of sisal lashing and warm end grain on top | 0.44 | `palisade-logs.js` |
+| 297 | Palm Frond | Long pointed palm leaflets laid side by side, each folded along a pale midrib: dark at the base, yellow-green at the tip, a few tips dried brown, blazing lime when the sun is behind | 0.30 | `palm-frond.js` |
+| 298 | Rutted Road | A packed tan jungle track: two damp tyre ruts holding sky puddles, a pale dusty crown between them, a few fat pebbles and grass creeping in from the verges | 0.75 | `rutted-road.js` |
+| 299 | Stencil Crate | A military supply crate dropped on the beach: olive drab brushed over plank grain, a big sprayed stencil of block arrows, and corners scuffed back to pale wood | 0.48 | `stencil-crate.js` |
+| 300 | Terrace Cliff | Layer-cake sedimentary cliff for low-poly islands: warm grey-brown strata, a dark shadow under every ledge, rain stains and moss capping the tops | 0.52 | `terrace-cliff.js` |
+| 301 | Thicket Wall | Jungle undergrowth you can't see through: uneven dark leafy bumps whose gaps open onto a black-green interior that gets darker the deeper you look, a vine or two hanging down the sides | 0.92 | `thicket-wall.js` |
+| 302 | Tideline Sand | Sun-warm beach sand banded by height: bright and dry above, a dark glossy wet band holding the sky, and a lacy foam line sliding slowly up and down it | 0.62 | `tideline-sand.js` |
 
 ## Too slow, set aside
 

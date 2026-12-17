@@ -19,7 +19,7 @@ FAMILY_ORDER = ['Print & graphic', 'Painterly', 'Light & optics', 'Materials & c
                 'Shenandoah: rock', 'Shenandoah: bark & wood', 'Shenandoah: forest floor',
                 'Shenandoah: water & ice', 'Shenandoah: built & historic',
                 'Early diffusion', 'Early Midjourney', 'Couture fabrics', 'Statuary',
-                'Grass', 'Leaves', 'Soil', 'Bushes']
+                'Grass', 'Leaves', 'Soil', 'Bushes', 'Island Outpost']
 
 previous = re.findall(r"from '\./([\w-]+)\.js'", INDEX.read_text(encoding='utf8')) if INDEX.exists() else []
 
